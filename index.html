@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Calculus | Kushal M Angadi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- PDF.js for sandbox-safe inline PDF rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandIvory: '#F4EAF2',
+            brandMauve: '#9B709F',
+            brandAqua: '#9B709F',
+            brandAquaDark: '#633A78',
+            brandSlate: '#3B174D',
+            brandGold: '#B9955B',
+            brandGray: '#F4EAF2',
+            brandGraySoft: '#FAF5F9',
+            equationDark: '#230D2E'
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Lato"', 'sans-serif'],
+            nav: ['"Montserrat"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, rgba(155, 112, 159, 0.22) 0%, #FAF5F9 52%, rgba(99, 58, 120, 0.14) 100%);
+      background-attachment: fixed;
+      color: #3B174D;
+    }
+
+    .brand-gradient {
+      background: linear-gradient(135deg, rgba(155, 112, 159, 0.30) 0%, rgba(250, 245, 249, 0.96) 54%, rgba(185, 149, 91, 0.22) 100%);
+    }
+
+    .plum-banner {
+      background: linear-gradient(135deg, #230D2E 0%, #3B174D 58%, #633A78 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155, 112, 159, 0.42);
+      box-shadow: 0 10px 30px -10px rgba(59, 23, 77, 0.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .page-section {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes calcBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes calcProgressSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .calc-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.15em;
+      background: linear-gradient(180deg, #F4EAF2 0%, #B9955B 100%);
+      border-radius: 2px;
+      vertical-align: -3px;
+      margin-left: 5px;
+      box-shadow: 0 0 12px rgba(185, 149, 91, 0.65);
+      animation: calcBlink 0.75s infinite;
+    }
+
+    .calc-progress-active {
+      animation: calcProgressSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brandGold selection:text-white">
+
+  <!-- Calculus & MATLAB Module Transition Overlay -->
+  <div id="calcTransitionOverlay" class="fixed inset-0 z-50 items-center justify-center p-4 bg-[#230D2E]/75 backdrop-blur-lg transition-opacity duration-200 pointer-events-none hidden">
+    <div class="absolute w-[520px] h-[240px] rounded-full bg-gradient-to-r from-[#9B709F]/35 via-[#633A78]/50 to-[#B9955B]/30 blur-3xl pointer-events-none"></div>
+
+    <div id="calcTransitionCard" class="relative w-full max-w-2xl rounded-3xl bg-gradient-to-b from-[#3B174D]/95 to-[#230D2E]/98 backdrop-blur-2xl border border-[#B9955B]/45 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85),0_0_0_1px_rgba(185,149,91,0.22)] overflow-hidden transform transition-all duration-200 scale-95 opacity-0">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-white/[0.03] border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#FF5F56] ring-1 ring-black/20"></span>
+          <span class="w-3 h-3 rounded-full bg-[#FFBD2E] ring-1 ring-black/20"></span>
+          <span class="w-3 h-3 rounded-full bg-[#27C93F] ring-1 ring-black/20"></span>
+          <span class="ml-2 font-mono text-[11px] font-medium text-white/50 hidden sm:inline">kletech-hubballi — calculus workspace</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B9955B]/20 border border-[#B9955B]/45 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F4EAF2]">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+            Evaluating Module
+          </span>
+        </div>
+      </div>
+
+      <div class="px-6 py-7 sm:px-9 sm:py-9 space-y-5">
+        <div class="flex items-center justify-between text-xs font-mono text-white/55">
+          <span>COURSE: <strong class="text-[#B9955B] font-semibold">25EMAB101 • DIV-S</strong></span>
+          <span id="calcTransitionModuleTag" class="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-[#F4EAF2]">01 / HOME</span>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-black/40 border border-white/[0.08] shadow-inner font-mono text-base sm:text-xl font-semibold tracking-tight overflow-x-auto">
+          <div class="flex items-center whitespace-nowrap">
+            <span class="text-[#B9955B] select-none mr-2">fx &gt;&gt;</span>
+            <span id="calcTransitionCmd" class="text-[#F4EAF2]">evaluate('home.m');   % Introduction to Calculus</span><span class="calc-cursor"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] font-mono text-white/60">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-square-root-variable text-[#B9955B]"></i>
+            <span id="calcTransitionSubtitle">Opening Home — Introduction to Calculus</span>
+          </span>
+          <span class="text-[#F4EAF2]/80">∫ f(x) dx • MATLAB</span>
+        </div>
+      </div>
+
+      <div class="h-1 w-full bg-white/5 overflow-hidden">
+        <div id="calcTransitionProgress" class="h-full bg-gradient-to-r from-[#633A78] via-[#B9955B] to-[#F4EAF2] calc-progress-active"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header Bar (Published View-Only) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brandAqua/40 shadow-sm font-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-brandSlate hover:bg-brandAqua/20 transition" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div id="headerLogoContainer" class="shrink-0 flex items-center"></div>
+        <div class="truncate">
+          <p class="text-xs font-bold tracking-tight text-brandSlate truncate">KLE Technological University • <span class="font-semibold text-brandGold">BVB Campus, Hubballi</span></p>
+          <p class="text-xs font-medium text-brandAquaDark truncate">Kushal M Angadi • Roll No. 1958 • Div: S</p>
+        </div>
+      </div>
+
+      <!-- Toolbar Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="exportPortfolioHTML()" title="Download standalone HTML file" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brandSlate border border-brandAqua/60 hover:border-brandGold hover:bg-brandGraySoft transition shadow-sm">
+          <i class="fa-solid fa-download text-brandGold"></i>
+          <span class="hidden sm:inline">Export HTML</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Horizontal Quick-Nav Strip -->
+    <nav id="mobileHorizontalNav" class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-2.5 border-t border-brandAqua/25 bg-white/85"></nav>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex gap-8">
+
+    <!-- Left Desktop Sidebar Navigation (12 Pages) -->
+    <aside class="hidden lg:block w-72 shrink-0 font-nav">
+      <div class="sticky top-24 glass-card rounded-3xl p-4 space-y-5">
+        <div class="plum-banner rounded-2xl p-4 text-white shadow-md border border-brandGold/45">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brandGold text-brandSlate px-2.5 py-0.5 rounded-full mb-2">
+            Course Portfolio
+          </span>
+          <h2 class="font-script text-3xl text-white leading-none pt-1">Calculus 2026</h2>
+          <p class="text-xs font-medium text-brandIvory/90 mt-1.5">USN: 01FE26BEC145 • Div: S</p>
+        </div>
+
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-brandAquaDark mb-2">Portfolio Sections (12 Pages)</p>
+          <nav id="desktopSidebarNav" class="space-y-1"></nav>
+        </div>
+
+        <div class="pt-3 border-t border-brandAqua/30 flex items-center justify-between px-2 text-[11px] font-semibold text-brandSlate/75">
+          <span>Theme Palette</span>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#F4EAF2] border border-brandSlate/25" title="#F4EAF2 Soft Ivory"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#9B709F] border border-white" title="#9B709F Mauve"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#633A78] border border-white" title="#633A78 Royal Violet"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#3B174D] border border-white" title="#3B174D Deep Plum"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#B9955B] border border-white" title="#B9955B Old Gold"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Slide-over Mobile Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden font-nav">
+      <div class="fixed inset-0 bg-brandSlate/55 backdrop-blur-sm" onclick="closeMobileDrawer()"></div>
+      <div class="relative w-72 max-w-[82vw] h-full bg-white p-5 flex flex-col justify-between shadow-2xl overflow-y-auto">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-serif font-bold text-lg text-brandSlate">Portfolio Pages</span>
+            <button onclick="closeMobileDrawer()" class="p-2 rounded-xl text-stone-500 hover:bg-stone-100">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <nav id="drawerNav" class="space-y-1"></nav>
+        </div>
+        <div class="pt-4 border-t border-stone-100 text-xs text-stone-500">
+          Kushal M Angadi • Roll No. 1958
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Page Content Area -->
+    <main class="flex-1 min-w-0 pb-16">
+      <div id="pageContainer"></div>
+
+      <!-- Bottom Previous / Next Page Navigation -->
+      <div class="mt-8 flex items-center justify-between gap-4 font-nav">
+        <button id="prevPageBtn" onclick="navigateRelative(-1)" class="flex items-center gap-2 px-5 py-3 rounded-2xl glass-card text-sm font-semibold text-brandSlate hover:border-brandGold transition disabled:opacity-40 disabled:pointer-events-none">
+          <i class="fa-solid fa-arrow-left text-brandGold"></i>
+          <span id="prevPageLabel">Start</span>
+        </button>
+
+        <span id="pageIndicatorText" class="text-xs font-bold text-brandSlate/75 uppercase tracking-wider">Page 1 of 12</span>
+
+        <button id="nextPageBtn" onclick="navigateRelative(1)" class="flex items-center gap-2 px-5 py-3 rounded-2xl plum-banner text-sm font-bold text-white shadow-md hover:opacity-95 transition disabled:opacity-40 disabled:pointer-events-none border border-brandGold/40">
+          <span id="nextPageLabel">Course Outcomes</span>
+          <i class="fa-solid fa-arrow-right text-brandGold"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none font-nav">
+    <div class="bg-brandSlate text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-brandGold/50">
+      <i class="fa-solid fa-circle-check text-brandGold"></i>
+      <span id="toastMessage">Saved successfully</span>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const STORAGE_KEY = 'kushal_calculus_portfolio_v12_final';
+
+    const PAGES_META = [
+      { id: 'home', title: 'Home', subtitle: 'Introduction to Calculus', icon: 'fa-house' },
+      { id: 'outcomes', title: 'Course Outcomes', subtitle: 'Chapters 1 – 5 Outcomes', icon: 'fa-bullseye' },
+      { id: 'ch1', title: 'Chapter 1', subtitle: 'Functions and Graphs', icon: 'fa-chart-line' },
+      { id: 'ch2', title: 'Chapter 2', subtitle: 'Limits and Derivatives', icon: 'fa-wave-square' },
+      { id: 'ch3', title: 'Chapter 3', subtitle: 'Applications of Derivatives', icon: 'fa-arrow-trend-up' },
+      { id: 'ch4', title: 'Chapter 4', subtitle: 'Integrals', icon: 'fa-infinity' },
+      { id: 'ch5', title: 'Chapter 5', subtitle: 'Applications of Integrals', icon: 'fa-shapes' },
+      { id: 'labs', title: 'Lab Assessments', subtitle: 'PDF Repository', icon: 'fa-file-pdf' },
+      { id: 'matlab', title: 'MATLAB Programs', subtitle: 'Scripts & Computations', icon: 'fa-code' },
+      { id: 'selflearn', title: 'Self Learning', subtitle: 'GeoGebra PDFs & Work', icon: 'fa-book-open-reader' },
+      { id: 'certificate', title: 'MATLAB Certificate', subtitle: 'Course Completion Certificate', icon: 'fa-certificate' },
+      { id: 'conclusion', title: 'Conclusion', subtitle: 'Course Reflection', icon: 'fa-award' }
+    ];
+
+    const DEFAULT_STATE = {
+      activePage: 'home',
+      home: {
+        mainHeader: 'Introduction to Calculus',
+        tagline: 'Academic Course Portfolio • Department of Electronics & Communication Engineering',
+        studentName: 'Kushal M Angadi',
+        rollNo: '1958',
+        usn: '01FE26BEC145',
+        division: 'S',
+        courseName: 'Engineering Mathematics — Introduction to Calculus (25EMAB101)',
+        professor: 'Dr. Deepa Angadi',
+        university: 'KLE Technological University',
+        campus: 'BVB Campus, Hubballi',
+        customLogoDataUrl: '',
+        aboutHeading: 'About Me & Portfolio Overview',
+        aboutText: 'Hello! I am Kushal M Angadi, an undergraduate engineering student (Division S, Roll No. 1958, USN: 01FE26BEC145) at KLE Technological University, BVB Campus, Hubballi. This portfolio showcases my Course Outcomes, chapter-wise calculus notes, key formulas, handwritten derivations, Lab Assessment PDFs, MATLAB programs, GeoGebra self-learning work, and MATLAB Certificate in Introduction to Calculus under Dr. Deepa Angadi.'
+      },
+      outcomes: {
+        mainHeader: 'The Course Outcomes',
+        professorName: 'Dr. Deepa Angadi',
+        chapters: [
+          {
+            label: 'CHAPTER 1: Functions and Graphs',
+            content: 'In this chapter, I learned how functions work, how to build them, and how to read them from graphs and tables. I practiced finding the domain and range, sketching graphs, combining two or more functions, and applying transformations to see how graphs shift or change. Overall, this helped me use basic functions to solve practical, real-life application problems.'
+          },
+          {
+            label: 'CHAPTER 2: Limits and Derivatives',
+            content: 'In this chapter, I learned how to understand and calculate the limit of a function both on a graph and using limit laws. I studied vertical and horizontal asymptotes, how to check if a function is continuous at a point or on an interval, and the three types of discontinuities. I also learned the basic definition of a derivative and how it explains both average and instantaneous rates of change.'
+          },
+          {
+            label: 'CHAPTER 3: Applications of Differentiation',
+            content: 'In this chapter, I learned how to use derivatives to study changing quantities and solve optimization problems. I practiced finding local and closed-interval maxima and minima using the first and second derivative tests, along with points of inflection and concavity. I also used L\'Hôpital\'s rule for tricky indeterminate limits and applied numerical methods like the Bisection method and Newton-Raphson method to solve real-world problems.'
+          },
+          {
+            label: 'CHAPTER 4: Integrals',
+            content: 'In this chapter, I learned how to find the area under a curve by adding up rectangular areas (Riemann sums) and how to apply basic integration formulas and techniques. I studied the Fundamental Theorem of Calculus and practiced approximating definite integrals using the Trapezoidal rule and Simpson\'s rule while also estimating the error in those approximations.'
+          },
+          {
+            label: 'CHAPTER 5: Applications of Integration',
+            content: 'In this chapter, I learned how to apply integration to solve practical geometry and physics problems. I practiced finding the area under a curve and between two curves, as well as calculating arc length, volume of revolution, and surface area of revolution. Finally, I learned how to use integration to find the average value of a function and the center of mass of flat objects in a plane.'
+          }
+        ]
+      },
+      chapters: {
+        ch1: {
+          mainHeader: 'Chapter 1',
+          subHeading: 'Functions and Graphs',
+          overview: 'Foundations of single-variable functions, domain and range identification, symmetry, composite and inverse functions, and graphical transformations used to model engineering behavior.',
+          keyTopicLabel: 'Core Functional Notation:',
+          formula: 'y = f(x),    Domain: D(f),    Range: R(f)',
+          notes: `Important Formulas & Rules (from Lesson Plan & Notes):
+• Linear Function: y = mx + b where slope m = (y₂ - y₁) / (x₂ - x₁) and b is the y-intercept (fixed value at x = 0).
+• Quadratic Function: y = ax² + bx + c (a ≠ 0).
+• Exponential Growth/Decay: P(t) = a · bᵗ (initial value a = P(0), growth when b > 1, decay when 0 < b < 1).
+• Inverse Function: Swap x and y and solve for y (e.g., y = ln x ↔ y = eˣ).
+• Composite Functions: (f ∘ g)(x) = f(g(x)) and (g ∘ f)(x) = g(f(x)).
+• Graph Transformations: f(x) ± c (up/down), f(x ± c) (left/right), -f(x) (reflect over x-axis), f(-x) (reflect over y-axis), c·f(x) (vertical stretch/compression).
+
+What I Learned & Solved in My Notes:
+• Modeling Real-World Functions: Volume of a sphere (V = 4/3 πr³), plastic coating around a ball, motorcycle fuel distance k(x) = 45x, open-top box from a 20×12 in cardboard sheet, and rolling a circular sheet into a cone.
+• Domain, Range & Draining Tanks: Torricelli's draining tank V(t) = 50(1 - t/20)² on domain [0, 20] and reading lung cancer incidence graphs.
+• Linear & Quadratic Models: Furniture factory costs (y = 13x + 900), toaster manufacturing costs (y = 6x + 3000), laptop depreciation (V(t) = -9000t + 75000), and festival T-shirt revenue (R(p) = -0.4p² + 24p).
+• Composition, Inverses & Transformations: Computing f∘g, g∘f, f∘f, ripple area A(r(t)) = 3600πt², shifting/reflecting y = ln x and y = -x², and exponential population prediction P(t) = 276.1 × (1.01)ᵗ.
+
+Real-Life Uses:
+• Cost & Depreciation Tracking: Estimating fixed costs, per-unit production costs, and equipment depreciation.
+• Growth & Revenue Forecasting: Predicting population growth, EV sales targets using logs/inverses, and pricing for maximum revenue.
+• Design & Geometry: Finding capacity when cutting and folding sheets into boxes or cones.`,
+          images: []
+        },
+        ch2: {
+          mainHeader: 'Chapter 2',
+          subHeading: 'Limits and Derivatives',
+          overview: 'Exploration of limit behavior as x approaches a point, continuity conditions, indeterminate forms, and instantaneous rates of change defined through first-principles differentiation.',
+          keyTopicLabel: 'First-Principles Definition of Derivative:',
+          formula: "f'(x) = lim (h → 0) [ f(x + h) - f(x) ] / h",
+          notes: `Important Formulas & Rules (from Lesson Plan):
+• Definition of a Derivative: f'(x) = lim (h → 0) [f(x + h) - f(x)] / h
+• Average Rate of Change: [f(b) - f(a)] / (b - a)
+• Continuity at x = a: lim (x → a⁻) f(x) = lim (x → a⁺) f(x) = f(a)
+• Product Rule: (uv)' = u'v + uv'
+• Quotient Rule: (u/v)' = (u'v - uv') / v²
+• Chain Rule: dy/dx = (dy/du) · (du/dx)
+• Asymptotes: Vertical where denominator = 0; Horizontal from lim (x → ±∞) f(x).
+
+What I Learned in This Chapter:
+In this chapter, I learned how functions behave as x gets very close to a specific value (limits), how to check if a graph is continuous or has a jump/removable/infinite discontinuity, and how to find vertical and horizontal asymptotes. I also learned the basic definition of a derivative and practiced finding derivatives using the Product Rule, Quotient Rule, Chain Rule, and implicit differentiation.
+
+Real-Life Uses:
+• Speed & Motion: Finding both average speed over a trip and exact instantaneous velocity at any second (drone launch / falling object).
+• Utility Billing & Pricing: Checking continuity at slab boundaries (like electricity bills crossing 200 units) so there are no sudden jumps in cost.
+• Cooling & Marginal Cost: Using limits at infinity to see how a hot object cools down to room temperature, and derivatives for marginal cost.`,
+          images: []
+        },
+        ch3: {
+          mainHeader: 'Chapter 3',
+          subHeading: 'Applications of Derivatives',
+          overview: 'Applying differential calculus to find local and global extrema, concavity, points of inflection, related rates, linear approximations, and real-world engineering optimization.',
+          keyTopicLabel: 'Critical Point & Optimization Criterion:',
+          formula: "f'(c) = 0    or    f'(c) is undefined",
+          notes: `Important Formulas & Rules (from Lesson Plan & Notes):
+• Critical Point Condition: f'(c) = 0 or f'(c) is undefined.
+• Increasing / Decreasing: If f'(x) > 0, increasing; if f'(x) < 0, decreasing.
+• First Derivative Test: f'(x) changes from + to − at c → local max; − to + → local min.
+• Second Derivative Test: If f''(c) < 0 → local max; if f''(c) > 0 → local min; if f''(c) = 0 → inconclusive.
+• Concavity & Inflection Point: Concave up when f''(x) > 0, concave down when f''(x) < 0. Inflection point where concavity changes.
+• L'Hôpital's Rule (for 0/0 or ∞/∞): lim [f(x)/g(x)] = lim [f'(x)/g'(x)].
+• Bisection Method: x_mid = (a + b) / 2.
+• Newton-Raphson Method: x_(n+1) = x_n − f(x_n) / f'(x_n).
+
+What I Learned & Solved in My Notes:
+• Finding Critical Points, Intervals & Concavity: Tested polynomials like x³ − 6x², x + x² − x³, x⁴ + x³, (x−2)²(x−4)², and cos²x − 2sin x.
+• Optimization Problems: Fencing a 100 ft rectangular garden (25×50 ft, area 1250 ft²), Norman window max area, cutting corners off a 20×12 in cardboard box, 100 cm wire circle/square, and minimum surface area for boxes/cans.
+• L'Hôpital's Rule: Evaluated tricky 0/0 limits like (2sin x − sin 2x)/x³, (1/sin x − 1/x), and (csc x − cot x).
+• Numerical Root-Finding Methods: Bisection Method (x²−x−3=0, sin x+3x=0, xeˣ=1, x sin x=cos x) and Newton-Raphson Method (x⁴−x−1=0, e⁻ˣ−x=0, circle arc-chord problem).
+
+Real-Life Uses:
+• Saving Cost & Material: Designing boxes, cans, and gardens that give maximum area/volume using minimum material.
+• Motion & Rates: Peak height of a hit cricket ball (h(t) = −6.2t² + 80t), peak gold production years, and related rates.
+• Engineering Equations: Solving complex nonlinear equations numerically using Bisection and Newton-Raphson.`,
+          images: []
+        },
+        ch4: {
+          mainHeader: 'Chapter 4',
+          subHeading: 'Integrals',
+          overview: 'Antiderivatives, Riemann sums, definite and indefinite integration techniques, substitution methods, integration by parts, and the Fundamental Theorem of Calculus.',
+          keyTopicLabel: 'Fundamental Theorem of Calculus:',
+          formula: '∫[a to b] f(x) dx = F(b) - F(a)',
+          notes: `Important Formulas & Rules (from Lesson Plan & Notes):
+• Riemann Sum (Area under a curve): Area = Σ f(xᵢ*) Δx ≈ ∫[a to b] f(x) dx
+• Fundamental Theorem of Calculus: ∫[a to b] f(x) dx = F(b) − F(a)
+• Substitution Method: Let u = g(x) so du = g'(x) dx, then transform both the integrand and limits.
+• Integration by Parts: ∫ u dv = uv − ∫ v du
+• Trapezoidal Rule (h = (b − a)/n): ∫[a to b] f(x) dx ≈ (h/2) [ (y₀ + yₙ) + 2(y₁ + y₂ + ... + yₙ₋₁) ]
+• Simpson's 1/3 Rule (h = (b − a)/n, even n): ∫[a to b] f(x) dx ≈ (h/3) [ (y₀ + yₙ) + 4(y₁ + y₃ + ...) + 2(y₂ + y₄ + ...) ]
+
+What I Learned & Solved in My Notes:
+• Riemann Sums & Geometry: Approximated area under curves, distance from velocity v(x) = 3x, and circular area ∫[0 to 1] √(1 − x²) dx.
+• Substitution Method: Evaluated ∫ sin(tan⁻¹t)/(1 + t²) dt, ∫ sin x/(1 + cos x) dx, ∫ e^(1/x)/x² dx, ∫ x e^(−x²) dx, and ∫ eˣ sin(eˣ) dx.
+• Integration by Parts: Solved ∫ ln x dx, ∫[1 to 2] x³ ln x dx, ∫ z⁴ eᶻ dz, and tabular integration for ∫ t² cos(3t) dt.
+• Numerical Integration:
+  - Trapezoidal Rule: Approximated ∫[0 to 1/2] sin t dt with n = 8.
+  - Simpson's 1/3 Rule: Approximated ∫[0 to 1] dx/(1 + x²) (n = 6), river cross-sectional area (710 m²), train travel time (28.297 sec), and work done by a variable force (148 Joules).
+
+Real-Life Uses:
+• Distance & Motion from Speed: Estimating total distance or travel time from velocity readings taken at fixed intervals.
+• Work & Energy Calculations: Finding total work done by a changing force across a distance (W = ∫ F(x) dx).
+• Field Measurements & Cross-Sections: Estimating irregular areas—like the cross-sectional area of a river—directly from depth measurements when no exact formula is known.`,
+          images: []
+        },
+        ch5: {
+          mainHeader: 'Chapter 5',
+          subHeading: 'Applications of Integrals',
+          overview: 'Computing exact areas bounded between curves, volumes of solids of revolution (disk, washer, and cylindrical shell methods), arc lengths, and physical engineering quantities.',
+          keyTopicLabel: 'Area Bounded Between Two Curves:',
+          formula: 'A = ∫[a to b] |f(x) - g(x)| dx',
+          notes: `Important Formulas & Rules (from Lesson Plan & Notes):
+• Displacement / Net Change from Rate: s = ∫[a to b] v(t) dt or ∫[a to b] (f(t) − g(t)) dt
+• Area Between Two Curves: A = ∫[a to b] [upper(x) − lower(x)] dx
+• Net Profit from Marginal Revenue & Cost: P(x) = ∫[0 to x] [R(t) − C(t)] dt, where P'(x) = R(x) − C(x)
+• Arc Length: L = ∫[a to b] √(1 + (dy/dx)²) dx
+• Radical Integral Formula: ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) ln|x + √(x² + a²)| + C
+• Surface Area of Revolution:
+  About the y-axis: S = 2π ∫[a to b] x √(1 + (dx/dy)²) dy
+  About the x-axis: S = 2π ∫[a to b] y √(1 + (dy/dx)²) dx
+• Numerical Approximation via Simpson's 1/3 Rule (h = (b − a)/n): ∫[a to b] f(x) dx ≈ (h/3) [(y₀ + yₙ) + 4(y₁ + y₃ + ...) + 2(y₂ + y₄ + ...)]
+
+What I Learned & Solved in My Notes:
+• Motion & Rates: Found displacement from v(t) = 50 − 2t on [0, 10] (s = 400) and compared two runners' distances on [0, 1] using H(t) = 1/2 − (1/2)cos(2πt) and T(t) = t (tie at 1/2).
+• Area Between Curves: Found intersection bounds and set up integrals for x² vs. 3x + 4 on [−1, 4] and 9 − (x/2)² vs. 6 − x on [−2, 6].
+• Economics & Population Models: Computed net population change over 10 years (8575), checked cost–revenue intersections, and integrated marginal profit for cellphones (33333.4 for 200 units) and another product line (10125 for 150 units).
+• Arc Length: Evaluated curve lengths via u-substitution and √(x² + a²), including y = 180 − x²/45 (≈ 208.8) and y = 150 − (1/40)(x − 50)² on [0, 80].
+• Surface Area of Revolution:
+  y = 1/x on [1, 2] about the y-axis: Set up 2π ∫[1 to 2] √(y⁴ + 1)/y³ dy and approximated it with Simpson's 1/3 Rule (h = 0.25, n = 4).
+  y = x³ on [0, 2] about the x-axis: Set up 2π ∫[0 to 2] x³ √(1 + 9x⁴) dx.
+  y = √x on [1, 4] about the x-axis: Simplified to π ∫[1 to 4] √(4x + 1) dx and applied u = 4x + 1.
+
+Real-Life Uses:
+• Kinematics & Race Analysis: Computing distance travelled and comparing trajectories from velocity or rate profiles.
+• Business & Economics: Estimating total profit, break-even points, and cumulative growth/excess from marginal rates.
+• Structural & Mechanical Design: Measuring cable, arch, or track lengths and calculating surface areas of curved 3D parts (material estimation, painting, or heat transfer).`,
+          images: []
+        }
+      },
+      labs: {
+        mainHeader: 'Lab Assessments',
+        subHeading: 'Laboratory Assessment Overview & MATLAB Integration',
+        instructions: 'Summary of completed laboratory assessments (Lab 1, Lab 2, and MATLAB/analytical problem sheets) for Introduction to Calculus.',
+        pdfs: []
+      },
+      selflearn: {
+        mainHeader: 'Self Learning Assessments',
+        subHeading: 'GeoGebra Question Sheets, Interactive Graphs & Self-Study (Q1 – Q10)',
+        instructions: 'Completed GeoGebra self-learning assignments given by Dr. Deepa Angadi, combining interactive graphing with analytical calculations.',
+        notes: 'In the self-learning assessments (Q1–Q10), I used GeoGebra alongside hand calculations to model projectile motion, graph transformations, linear taxi/bicycle fares, exponential bacteria/yeast growth, and sinusoidal temperature/water-level data interactively.',
+        items: [
+          { num: 'SELF-LEARNING 01', title: 'Projectile Motion (Domain & Range)', model: 'h(t) = -4.9t² + 20t + 10', result: 'Top: (2.04 s, 30.4 m) • Ground: t = 4.53 s • Domain: [0, 4.53] • Range: [0, 30.4]', takeaway: 'The graph goes up and comes down like a hill. Time starts at 0, so the negative root (-0.45 s) is ignored.' },
+          { num: 'SELF-LEARNING 02', title: 'Square Root Reflections: f(-x) & -f(x)', model: 'f(x) = √x on [0, 7]', result: 'f(x): D=[0, 7], R=[0, 2.65] • f(-x): D=[-7, 0] • -f(x): R=[-2.65, 0]', takeaway: 'f(-x) flips the graph across the y-axis to the left side; -f(x) flips it downward across the x-axis.' },
+          { num: 'SELF-LEARNING 03', title: 'Linear Taxi Fare Model', model: 'C(x) = 50 + 12x', result: 'Slope = 12 (₹/km) • y-intercept = 50 • C(5) = ₹110 • C(10) = ₹170', takeaway: 'The base fare is ₹50 even at 0 km, and the total fare increases by ₹12 for every extra kilometer.' },
+          { num: 'SELF-LEARNING 04', title: 'Bacteria Exponential Growth', model: 'B(t) = 100e^(0.693t)', result: 'B(0) = 100 • B(6) ≈ 6394 cells • Doubling time ≈ 1 hour', takeaway: 'Taking the natural logarithm (ln) helps solve for the exact time it takes the culture to double to 200 cells.' },
+          { num: 'SELF-LEARNING 05', title: 'Monthly Temperature Sinusoidal Model', model: 'y(t) = 25 sin[(π/6)(t - 5)] + 55', result: 'Period = 12 mo • b = π/6 • Amplitude a = 25 • Midline k = 55 • h = 5', takeaway: 'Superimposing the sine wave on the scatter plot matches the max (80°F at t=8) and min (30°F at t=2).' },
+          { num: 'SELF-LEARNING 06', title: 'Ball Thrown Vertically Upward', model: 'H(t) = -4.9t² + 19.6t + 2', result: 'H(0) = 2 m • Max: (2 s, 21.6 m) • Ground: t ≈ 4.10 s • D=[0, 4.10], R=[0, 21.6]', takeaway: 'The vertex gives the peak height at t = 2 s, and the positive root gives the landing time.' },
+          { num: 'SELF-LEARNING 07', title: 'Shifted Square Root & Reflections', model: 'g(x) = √(x + 2) on [-2, 7]', result: 'g(x): D=[-2, 7], R=[0, 3] • g(-x): D=[-7, 2] • -g(x): R=[-3, 0]', takeaway: 'g(-x) = √(2 - x) reflects across the y-axis, while -g(x) = -√(x + 2) reflects across the x-axis.' },
+          { num: 'SELF-LEARNING 08', title: 'Bicycle Rental Linear Cost Model', model: 'R(x) = 40 + 15x on [0, 8]', result: 'Slope = 15 (₹/hr) • Fixed = ₹40 • R(3) = ₹85 • R(6) = ₹130', takeaway: 'For ₹130, the bicycle can be rented for 6 hours, confirmed by point B(6, 130) on the graph.' },
+          { num: 'SELF-LEARNING 09', title: 'Yeast Culture Exponential Growth', model: 'P(t) = 250e^(0.35t)', result: 'P(0) = 250 • P(4) ≈ 1014 cells • 1000 cells at t ≈ 3.96 h • Doubling ≈ 1.98 h', takeaway: 'The exponential curve rises rapidly, doubling from 250 to 500 cells in about 2 hours.' },
+          { num: 'SELF-LEARNING 10', title: 'Reservoir Water Level Sinusoidal Model', model: 'y(t) = 1.5 sin[(π/6)(t - 5.5)] + 5', result: 'Period = 12 mo • b = π/6 • a = 1.5 • k = 5 • h = 5.5', takeaway: 'Choosing h = 5.5 between the max (t=8) and min (t=3) gives a strong fit to the scatter plot.' }
+        ],
+        pdfs: []
+      },
+      matlab: {
+        mainHeader: 'MATLAB Programs',
+        subHeading: 'All 30 MATLAB Scripts & Lab Computations — click any filename chip to inspect its code',
+        groups: [
+          {
+            title: '1. Chapter 1 — Functions & Modeling (Q1 – Q8)',
+            activeFile: 'mathlab1_1958.m',
+            files: [
+              { name: 'mathlab1_1958.m', code: `syms b m n\nc(n) = b + m*n;\neq = [c(100)==2200, c(300)==4800];\n[m, b] = solve(eq, [m b]);\nc(n) = subs(c(n));\nfig1 = figure;\nfplot(c(n), [0 500])\nxlabel('No. of chairs (n)')\nylabel('Cost in $')\ngrid on\nslope = m\ny_int = b\nc_pred = c(400)\nc(n) = b + m*n` },
+              { name: 'mathlab2_1958.m', code: `syms b m w\nc(w) = b + m*w;\neq = [c(1000)==90, c(1600)==105];\n[m, b] = solve(eq, [m b]);\nc(w) = subs(c(w));\nw_pred = double(solve(c(w)==130, w))\nfig2 = figure;\nfplot(c(w), [0 3000])\nhold on\nplot(w_pred, 130, 'ro')\ngrid on\nxlabel('Water supply in cubic feet')\nylabel('Cost in Rs')\nslope = m\ny_int = b\nc(w) = b + m*w` },
+              { name: 'mathlab3_1958.m', code: `syms m b t\ntemp = [20 22 24 26 28 30 32 34 36];\nchirp_rate = [113 128 143 158 173 188 203 218 233];\nfig3 = figure;\nscatter(temp, chirp_rate, 'ro')\nc(t) = b + m*t;\neqns = [c(20)==113, c(36)==233];\n[m, b] = solve(eqns, [m b]);\nc(t) = subs(c(t))\nc_pred = round(double(c(40)))\nhold on\nfplot(c(t), [20 60])\nxlabel('Temperature (deg C)')\nylabel('Chirping rate (chirps/min)')\nhold off` },
+              { name: 'mathlab4_1958.m', code: `syms k t\ny(t) = 100*exp(k*t);\neqn = y(1)==420;\nk = solve(eqn, k)\ny(t) = simplify(subs(y(t)))\ny_3 = round(double(y(3)))\nfig4 = figure;\nfplot(y(t), [0 5], 'LineWidth', 1)\nxlabel('T (hours)')\nylabel('y (no. of bacteria cells)')\ngrid on` },
+              { name: 'mathlab5_1958.m', code: `syms k t\nm(t) = 50*exp(k*t);\neq = m(28)==25;\nk = solve(eq, k)\nm(t) = simplify(subs(m(t)))\nm_40 = double(m(40))\neq2 = m(t)==2;\nt_2mg = double(solve(eq2, t))\nfig5 = figure;\nfplot(m(t), [0 130], 'LineWidth', 1)\ngrid on\nxlabel('Time (in days)')\nylabel('Amount (in mg)')` },
+              { name: 'mathlab6_1958.m', code: `syms p0 k t\np(t) = p0*exp(k*t);\neq = [p(0)==40000000, p(10)==56000000];\n[p0, k] = solve(eq, [p0 k]);\np(t) = subs(p(t))\np_pred = double(p(20))\neq2 = p(t)==80000000;\nt_double = double(solve(eq2, t))` },
+              { name: 'mathlab7_1958.m', code: `syms t\ny0 = 100;\nk = -0.17;\ny(t) = y0*exp(k*t);\ny_4 = double(y(4))\neq = y(t)==50;\nt_half = double(solve(eq, t))\nfig8 = figure;\nfplot(y(t), [0 10])\ngrid on\nxlabel('Time in hours (t)')\nylabel('Mass in mg (A)')` },
+              { name: 'mathlab8_1958.m', code: `syms a b t k\nf(t) = -a*cos(b*t) + k;\nm = 5;\nM = 5 + 2*25;\nk = (M + m)/2;\na = (M - m)/2;\neq = (2*pi)/b == 20;\nb = solve(eq, b);\nf(t) = subs(f(t))\nfig11 = figure;\nfplot(f(t), [0 20])\ngrid on\nxlabel('Time (t) in seconds')\nylabel('Height (h) of chair in feet')` }
+            ],
+            bullets: [
+              { label: 'Q1: Furniture Factory Cost Model', file: 'mathlab1_1958.m', text: 'Builds linear cost <code>c(n) = 13n + 900</code> with slope <code>13</code>, y-intercept <code>900</code>, and predicts <code>c(400) = 6100</code>.' },
+              { label: 'Q2: Hubballi-Dharwad Water Bill', file: 'mathlab2_1958.m', text: 'Solves <code>c(w) = w/40 + 65</code> and finds water usage for a Rs. 130 bill: <code>2600 cu.ft</code>.' },
+              { label: 'Q3: Cricket Chirping Linear Model', file: 'mathlab3_1958.m', text: 'Plots scatter data and linear fit <code>c(t) = 15t/2 - 37</code> predicting <code>263 chirps/min</code> at 40°F.' },
+              { label: 'Q4: Bacteria Exponential Growth', file: 'mathlab4_1958.m', text: 'Computes <code>y(t) = 100·21ᵗ/5ᵗ</code> giving <code>7409</code> cells after 3 hours.' },
+              { label: 'Q5: Strontium-90 Half-Life Decay', file: 'mathlab5_1958.m', text: 'Models <code>m(t) = 50 / 2^(t/28)</code> with <code>m(40) = 18.5749 mg</code> and time to 2 mg: <code>130.0280 days</code>.' },
+              { label: 'Q6: Regional Population Growth', file: 'mathlab6_1958.m', text: 'Finds population in 2000 as <code>78,400,000</code> and doubling time <code>20.6004 years</code>.' },
+              { label: 'Q7: Caffeine Decay Model', file: 'mathlab7_1958.m', text: 'Models 17%/hr continuous decay with <code>y(4) = 50.6617 mg</code> and half-life <code>4.0773 hours</code>.' },
+              { label: 'Q8: Ferris Wheel Height Function', file: 'mathlab8_1958.m', text: 'Models chair height <code>f(t) = 30 - 25cos(πt/10)</code> over one full 20-second revolution.' }
+            ]
+          },
+          {
+            title: '2. Chapter 3 — Applications of Differentiation: Extrema, Optimization & Roots (Q9 – Q15)',
+            activeFile: 'mathlab9_1958.m',
+            files: [
+              { name: 'mathlab9_1958.m', code: `syms x real\nf(x) = x^3 - 3*x^2 + 2;\ndf1 = diff(f, x);\ndf2 = diff(df1, x);\ncritical_points = double(solve(df1==0, x));\nfor i = 1:length(critical_points)\n    cp = critical_points(i);\n    concavity = double(subs(df2, x, cp));\n    fval = double(subs(f, x, cp));\n    if concavity > 0\n        fprintf('Local Minimum at x = %.2f with value = %.2f\\n', cp, fval);\n    elseif concavity < 0\n        fprintf('Local Maximum at x = %.2f with value = %.2f\\n', cp, fval);\n    else\n        fprintf('Inconclusive at x = %.2f\\n', cp);\n    end\nend` },
+              { name: 'mathlab10_1958.m', code: `syms x real\nf(x) = x^3 + 2*x;\ndf1 = diff(f, x);\ndf2 = diff(df1, x);\ncritical_points = double(solve(df1 == 0, x));\nif isempty(critical_points)\n    fprintf('No Critical Points\\n');\n    fprintf('No Local Maximum or Local Minimum value\\n');\nend` },
+              { name: 'mathlab11_1958.m', code: `syms x real\nf(x) = 1200*x - 2*x^2;\ndf1 = diff(f, x);\ndf2 = diff(df1, x);\ncritical_points = double(solve(df1==0, x));\nfor i = 1:length(critical_points)\n    cp = critical_points(i);\n    concavity = double(subs(df2, x, cp));\n    fval = double(subs(f, x, cp));\n    if concavity < 0\n        fprintf('Local Maximum at x = %.2f with value = %.2f\\n', cp, fval);\n    end\nend` },
+              { name: 'mathlab12_1958.m', code: `syms x real\nf(x) = (x/8) + (sqrt((6-x)^2 + 4)/3);\ndf1 = diff(f, x);\ndf2 = diff(df1, x);\ncritical_points = double(solve(df1==0, x));\nfor i = 1:length(critical_points)\n    cp = critical_points(i);\n    concavity = double(subs(df2, x, cp));\n    fval = double(subs(f, x, cp));\n    if concavity > 0\n        fprintf('Local Minimum at x = %.4f with value = %.4f\\n', cp, fval);\n    end\nend` },
+              { name: 'mathlab13_1958.m', code: `syms x\nf(x)=x*sin(x)+cos(x);\ndf(x)=diff(f(x));\nx0=pi;\nerr=0.0001;\nfor k=1:10\n    h=double(f(x0)/df(x0));\n    x1=x0-h;\n    fprintf("itr no.%d value is x=%4.4f\\n",k,x1);\n    if(abs(h)<err)\n        fprintf("after %d itr, value is %f\\n",k,x1);\n        return\n    end\n    x0=x1;\nend` },
+              { name: 'mathlab14_1958.m', code: `syms x\nf(x)=x^4-x-1;\ndf(x)=diff(f(x));\nx0=1.5;\nerr=0.0001;\nfor k=1:10\n    h=double(f(x0)/df(x0));\n    x1=x0-h;\n    fprintf("itr no.%d value is x=%4.4f\\n",k,x1);\n    if(abs(h)<err)\n        fprintf("after %d itr, value is %f\\n",k,x1);\n        return\n    end\n    x0=x1;\nend` },
+              { name: 'mathlab15_1958.m', code: `syms x\nf(x)=x^3-2*x-3;\ndf(x)=diff(f(x));\nx0=2;\nerr=0.0001;\nfor k=1:10\n    h=double(f(x0)/df(x0));\n    x1=x0-h;\n    fprintf("itr no.%d value is x=%4.4f\\n",k,x1);\n    if(abs(h)<err)\n        fprintf("after %d itr, value is %f\\n",k,x1);\n        return\n    end\n    x0=x1;\nend` }
+            ],
+            bullets: [
+              { label: 'Q9: Local Extrema via 2nd Derivative Test', file: 'mathlab9_1958.m', text: 'Finds critical points of <code>f(x) = x³ - 3x² + 2</code> and classifies local max/min using <code>f\'\'(x)</code>.' },
+              { label: 'Q10: Critical Points Check', file: 'mathlab10_1958.m', text: 'Tests <code>f(x) = x³ + 2x</code> and reports no real critical points or local extrema.' },
+              { label: 'Q11: River Fencing Max Area', file: 'mathlab11_1958.m', text: 'Optimizes <code>f(x) = 1200x - 2x²</code> to find Local Maximum at <code>x = 300.00</code> with value <code>180000.00</code>.' },
+              { label: 'Q12: Island Travel Time Minimization', file: 'mathlab12_1958.m', text: 'Minimizes running + swimming time giving Local Minimum at <code>x = 5.1910</code> with value <code>1.3680 hrs</code>.' },
+              { label: 'Q13: Newton-Raphson (x sin x + cos x)', file: 'mathlab13_1958.m', text: 'Converges after 4 iterations from <code>x0 = π</code> to root <code>2.798386</code>.' },
+              { label: 'Q14: Newton-Raphson (x⁴ - x - 1)', file: 'mathlab14_1958.m', text: 'Converges after 4 iterations from <code>x0 = 1.5</code> to root <code>1.220744</code>.' },
+              { label: 'Q15: Newton-Raphson (x³ - 2x - 3)', file: 'mathlab15_1958.m', text: 'Converges after 3 iterations from <code>x0 = 2</code> to root <code>1.893289</code>.' }
+            ]
+          },
+          {
+            title: '3. Chapter 4 — Integrals: Riemann Sums & Trapezoidal Rule (Q16 – Q22, Q30)',
+            activeFile: 'mathlab16_1958.m',
+            files: [
+              { name: 'mathlab16_1958.m', code: `syms t\nv(t) = t^2;\nfig1 = figure;\nfplot(v(t), [0 5])\ngrid on\nxlabel('Time t')\nylabel('Velocity v(t)')\ntitle('Velocity v(t) = t^2')\nn_values = [5 10 20];\napprox = zeros(1, 3);\nfor i = 1:length(n_values)\n    n = n_values(i);\n    dt = 5/n;\n    tk = 0:dt:5-dt;\n    approx(i) = sum(double(v(tk)))*dt;\n    fprintf('interval = %d, Distance = %.4f\\n', n, approx(i));\nend\nexact = double(int(v(t), t, 0, 5));\nfprintf('Exact distance = %.4f\\n', exact);` },
+              { name: 'mathlab17_1958.m', code: `syms x\nf(x) = x^2;\na = 0; b = 1; n = 1000;\ndx = (b-a)/n;\narea = 0;\nfor i = 0:n-1\n    xk = a + i*dx;\n    area = area + double(f(xk))*dx;\nend\nfprintf('Area using Riemann Sum with n = %d is %.6f\\n', n, area);` },
+              { name: 'mathlab18_1958.m', code: `syms x\nf(x) = 1/x;\na = 1; b = 2; n = 5;\nh = (b-a)/n;\ns = double(f(a)) + double(f(b));\nfor i = 1:n-1\n    xi = a + i*h;\n    s = s + 2*double(f(xi));\nend\nT = (h/2)*s;\nfprintf('Approximate value is %.4f\\n', T);` },
+              { name: 'mathlab19_1958.m', code: `t = [0 2 4 6 8 10 12 14 16 18 20];\nv = [0 10 18 25 29 32 20 11 5 2 0];\nn = length(t)-1;\nh = t(2)-t(1);\ns = v(1) + v(n+1);\nfor i = 2:n\n    s = s + 2*v(i);\nend\nD = (h/2)*s;\nfprintf('Approximate distance covered in 20 minutes = %.2f km\\n', D);` },
+              { name: 'mathlab20_1958.m', code: `syms t\nf(t)=5+3*t; g(t)=1+t^2;\na=0; b=5; n=5; h=(b-a)/n;\ns1=(subs(f,t,a)+subs(f,t,b))/2;\ns2=(subs(g,t,a)+subs(g,t,b))/2;\nfor i=1:n-1\n    x1=a+i*h;\n    s1=s1+subs(f,t,x1);\n    s2=s2+subs(g,t,x1);\nend\nA=h*s1; S=h*s2;\nfprintf('Arvind Distance = %.4f\\n',A);\nfprintf('Soham Distance = %.4f\\n',S);` },
+              { name: 'mathlab21_1958.m', code: `syms x\nf(x)=x*sin(x);\na=0; b=pi; n=6; h=(b-a)/n;\ns=(subs(f,x,a)+subs(f,x,b))/2;\nfor i=1:n-1\n    x1=a+i*h;\n    s = s+subs(f,x,x1);\nend\nk=h*s;\nfprintf('Approximate integral =%.4f\\n',k);` },
+              { name: 'mathlab22_1958.m', code: `syms x\nf(x) = x*sin(x);\na = 0; b = pi; n = 6; h = (b-a)/n;\ns = double(f(a)) + double(f(b));\nfor i = 1:n-1\n    xi = a + i*h;\n    s = s + 2*double(f(xi));\nend\nT = (h/2)*s;\nfprintf('Approximate value using Trapezoidal Rule with n = %d is %.4f\\n', n, T);` },
+              { name: 'mathlab30_1958.m', code: `syms x\nf(x)=sqrt(sin(x));\na=0; b=pi; n=8; h=(b-a)/n;\ns=(subs(f,x,a)+subs(f,x,b));\nfor i=1:n-1\n    x1=a+i*h;\n    if mod(i,2)==0\n        s=s+2*subs(f,x,x1);\n    else\n        s=s+4*subs(f,x,x1);\n    end\nend\nK=(h/3)*s;\nfprintf('Approximate integral =%.4f\\n',K);` }
+            ],
+            bullets: [
+              { label: 'Q16: Velocity Riemann Sum & Plot', file: 'mathlab16_1958.m', text: 'Plots <code>v(t) = t²</code> on <code>[0, 5]</code> and compares <code>n = 5, 10, 20</code> (<code>30.0000</code>, <code>35.6250</code>, <code>38.5938</code>) against exact distance <code>41.6667</code>.' },
+              { label: 'Q17: Riemann Sum (n = 1000)', file: 'mathlab17_1958.m', text: 'Approximates area under <code>f(x) = x²</code> on <code>[0, 1]</code> as <code>0.332834</code>.' },
+              { label: 'Q18: Trapezoidal Rule (1/x)', file: 'mathlab18_1958.m', text: 'Evaluates <code>∫[1 to 2] (1/x) dx</code> with 5 subintervals giving <code>0.6956</code>.' },
+              { label: 'Q19: Bike Distance from Table', file: 'mathlab19_1958.m', text: 'Uses Trapezoidal rule on velocity table to compute <code>304.00 km</code> in 20 minutes.' },
+              { label: 'Q20: Arvind vs. Soham Race', file: 'mathlab20_1958.m', text: 'Compares distances using Trapezoidal rule: Arvind (<code>62.5000</code>) wins over Soham (<code>47.5000</code>).' },
+              { label: 'Q21–Q22: Trapezoidal Rule (x sin x)', file: 'mathlab21_1958.m', extraFiles: ['mathlab22_1958.m'], text: 'Approximates <code>∫[0 to π] x sin(x) dx</code> with <code>n = 6</code> giving <code>3.0695</code>.' },
+              { label: 'Q30: Simpson\'s Rule (√sin x)', file: 'mathlab30_1958.m', text: 'Approximates <code>∫[0 to π] √sin(x) dx</code> with <code>n = 8</code>.' }
+            ]
+          },
+          {
+            title: '4. Chapter 5 — Applications of Integrals: Area, Arc Length, Surface Area & Volume (Q23 – Q29)',
+            activeFile: 'mathlab23_1958.m',
+            files: [
+              { name: 'mathlab23_1958.m', code: `syms x\nC(x)=0.01*x^2-3*x+229;\nR(x)=429-2*x;\np=solve(R==C,x);\nx1=max(p);\nA=int(R-C,x,0,x1);\nfprintf('Intersection point =%.2f\\n',x1);\nfprintf('Area between curves = %.2f\\n',A);` },
+              { name: 'mathlab24_1958.m', code: `syms x f(x)\na=0; b=28;\ndf=diff(x);\nL=int(sqrt(1+df^2),x,a,b);\nfprintf('Arc length formula = %s\\n',L);` },
+              { name: 'mathlab25_1958.m', code: `syms x\nf(x)=x^2; a=1; b=4;\ndf=diff(f,x);\nL=int(sqrt(1+df^2),x,a,b);\nfprintf('Arc length formula = %.4f\\n',L);` },
+              { name: 'mathlab26_1958.m', code: `syms x\na=2/25; f(x)=a*x^2;\ndf=diff(f,x);\ns=2*pi*int(sqrt(1+df^2),x,0,5);\nfprintf('Value of a =%.4f\\n',a);\nfprintf('Surface area = %.4f\\n',s);` },
+              { name: 'mathlab27_1958.m', code: `syms x\nf(x)=sqrt(16-x^2); a=0; b=3;\ndf=diff(f,x);\ns=2*pi*f*sqrt(1+df^2);\nk=int(s,x,a,b);\nfprintf('Surface area=%.4f\\n',k);` },
+              { name: 'mathlab28_1958.m', code: `syms x\nf(x)=sqrt(x); a=0; b=4;\nv=2*pi*int(x*f,x,a,b);\nfprintf('Volume of coffee cup=%.4f\\n',v);` },
+              { name: 'mathlab29_1958.m', code: `syms x\nf(x)=sqrt(4-x^2); a=-1; b=1;\ndf=diff(f,x);\ns=2*pi*int(f*sqrt(1+df^2),x,a,b);\nv=pi*int(f^2,x,a,b);\nfprintf('Surface area=%.4f\\n',s);\nfprintf('Volume=%.4f\\n',v);` }
+            ],
+            bullets: [
+              { label: 'Q23: Area Between Marginal Revenue & Cost', file: 'mathlab23_1958.m', text: 'Finds intersection at <code>x = 200.00</code> and computes net profit area between curves as <code>33333.33</code>.' },
+              { label: 'Q24: Corrugated Metal Sheet Arc Length', file: 'mathlab24_1958.m', text: 'Sets up the symbolic arc length integral over <code>[0, 28]</code> giving <code>28*2^(1/2)</code>.' },
+              { label: 'Q25: Parabolic Arch Length', file: 'mathlab25_1958.m', text: 'Computes the arc length of <code>y = x²</code> from <code>x = 1</code> to <code>4</code> as <code>15.3397</code>.' },
+              { label: 'Q26: Parabolic Satellite Dish Surface Area', file: 'mathlab26_1958.m', text: 'Uses <code>a = 0.0800</code> for <code>y = ax²</code> to compute surface area <code>34.5019</code>.' },
+              { label: 'Q27: Cylindrical Water Tank Contact Area', file: 'mathlab27_1958.m', text: 'Revolves <code>y = √(16 - x²)</code> over <code>[0, 3]</code> giving surface area <code>75.3982</code>.' },
+              { label: 'Q28: Coffee Cup Volume of Revolution', file: 'mathlab28_1958.m', text: 'Revolves <code>y = √x</code> over <code>[0, 4]</code> around the y-axis giving volume <code>80.4248</code>.' },
+              { label: 'Q29: Circular Arc Surface Area & Volume', file: 'mathlab29_1958.m', text: 'Revolves <code>y = √(4 - x²)</code> on <code>[-1, 1]</code> giving Surface Area <code>25.1327</code> and Volume <code>23.0383</code>.' }
+            ]
+          }
+        ]
+      },
+      certificate: {
+        mainHeader: 'MATLAB Certificate',
+        subHeading: 'Verified Completion Credential — MathWorks | Training Services (MATLAB Onramp)',
+        credentialName: 'MATLAB Onramp — Course Completion Certificate',
+        recipient: 'kushal manjunath Angadi',
+        issuer: 'MathWorks | Training Services',
+        institution: 'KLE Technological University, BVB Campus, Hubballi',
+        course: 'MATLAB Onramp (100% Completed • 3 hrs 35 mins)',
+        completionDate: '29 December 2026',
+        signatory: 'brigh Santos',
+        signatoryTitle: 'DIRECTOR, TRAINING SERVICES',
+        pdfs: []
+      },
+      conclusion: {
+        mainHeader: 'Conclusion',
+        summaryHeading: 'Course Reflection & Key Takeaways',
+        summaryText: 'Completing Introduction to Calculus has built a strong mathematical foundation for my engineering studies. Working through functions, limits, derivatives, and integrals connected analytical theory directly to physical modeling, optimization, and computational problem-solving.',
+        acknowledgmentHeading: 'Acknowledgment',
+        acknowledgmentText: 'I extend my sincere gratitude to my professor, Dr. Deepa Angadi, for her dedicated teaching, clear explanations, and continuous support throughout this course at KLE Technological University, BVB Campus, Hubballi.'
+      }
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = cloneDefault();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appState = Object.assign({}, cloneDefault(), parsed);
+      }
+    } catch (e) {
+      appState = cloneDefault();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktopSidebarNav');
+      const mobileStrip = document.getElementById('mobileHorizontalNav');
+      const drawerNav = document.getElementById('drawerNav');
+
+      desktopNav.innerHTML = '';
+      mobileStrip.innerHTML = '';
+      drawerNav.innerHTML = '';
+
+      PAGES_META.forEach(function(page, index) {
+        const isActive = appState.activePage === page.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = function() { switchPage(page.id); };
+        btn.className = isActive
+          ? 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl plum-banner text-brandGold font-bold text-sm shadow-sm transition-all text-left border border-brandGold/40'
+          : 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-brandSlate/80 hover:bg-brandAqua/15 hover:text-brandSlate font-medium text-sm transition-all text-left';
+        btn.innerHTML =
+          '<span class="w-7 h-7 rounded-xl ' + (isActive ? 'bg-brandGold/20 text-brandGold' : 'bg-brandGraySoft text-brandAquaDark') + ' flex items-center justify-center text-xs shrink-0">' +
+            '<i class="fa-solid ' + page.icon + '"></i>' +
+          '</span>' +
+          '<span class="truncate">' + page.title + '</span>' +
+          '<span class="ml-auto text-[11px] opacity-70">' + (index + 1) + '</span>';
+        desktopNav.appendChild(btn);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.onclick = function() { switchPage(page.id); };
+        pill.className = isActive
+          ? 'shrink-0 px-3.5 py-1.5 rounded-full plum-banner text-brandGold font-bold text-xs shadow-sm border border-brandGold/40'
+          : 'shrink-0 px-3.5 py-1.5 rounded-full bg-white text-brandSlate border border-brandAqua/45 text-xs font-medium hover:border-brandGold';
+        pill.textContent = (index + 1) + '. ' + page.title;
+        mobileStrip.appendChild(pill);
+
+        const drawerBtn = btn.cloneNode(true);
+        drawerBtn.onclick = function() {
+          switchPage(page.id);
+          closeMobileDrawer();
+        };
+        drawerNav.appendChild(drawerBtn);
+      });
+
+      const currentIndex = PAGES_META.findIndex(function(p) { return p.id === appState.activePage; });
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      const prevLabel = document.getElementById('prevPageLabel');
+      const nextLabel = document.getElementById('nextPageLabel');
+      const indicator = document.getElementById('pageIndicatorText');
+
+      indicator.textContent = 'Page ' + (currentIndex + 1) + ' of ' + PAGES_META.length;
+
+      if (currentIndex > 0) {
+        prevBtn.disabled = false;
+        prevLabel.textContent = PAGES_META[currentIndex - 1].title;
+      } else {
+        prevBtn.disabled = true;
+        prevLabel.textContent = 'Start';
+      }
+
+      if (currentIndex < PAGES_META.length - 1) {
+        nextBtn.disabled = false;
+        nextLabel.textContent = PAGES_META[currentIndex + 1].title;
+      } else {
+        nextBtn.disabled = true;
+        nextLabel.textContent = 'End';
+      }
+    }
+
+    let transitionTimer = null;
+    function switchPage(pageId) {
+      const targetIndex = PAGES_META.findIndex(function(p) { return p.id === pageId; });
+      const targetMeta = targetIndex >= 0 ? PAGES_META[targetIndex] : PAGES_META[0];
+      const overlay = document.getElementById('calcTransitionOverlay');
+      const card = document.getElementById('calcTransitionCard');
+      const cmdSpan = document.getElementById('calcTransitionCmd');
+      const moduleTag = document.getElementById('calcTransitionModuleTag');
+      const subtitleSpan = document.getElementById('calcTransitionSubtitle');
+      const progressBar = document.getElementById('calcTransitionProgress');
+
+      if (overlay && card && cmdSpan) {
+        clearTimeout(transitionTimer);
+        const pageNumStr = String(targetIndex + 1).padStart(2, '0');
+        cmdSpan.textContent = "evaluate('" + targetMeta.id + ".m');   % " + targetMeta.subtitle;
+        if (moduleTag) moduleTag.textContent = pageNumStr + ' / ' + targetMeta.title.toUpperCase();
+        if (subtitleSpan) subtitleSpan.textContent = 'Opening ' + targetMeta.title + ' — ' + targetMeta.subtitle;
+        if (progressBar) {
+          progressBar.classList.remove('calc-progress-active');
+          void progressBar.offsetWidth;
+          progressBar.classList.add('calc-progress-active');
+        }
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        requestAnimationFrame(function() {
+          card.classList.remove('scale-95', 'opacity-0');
+          card.classList.add('scale-100', 'opacity-100');
+        });
+
+        transitionTimer = setTimeout(function() {
+          appState.activePage = pageId;
+          persistState();
+          renderNavigation();
+          renderActivePage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          card.classList.remove('scale-100', 'opacity-100');
+          card.classList.add('scale-95', 'opacity-0');
+          setTimeout(function() {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+          }, 170);
+        }, 1200);
+      } else {
+        appState.activePage = pageId;
+        persistState();
+        renderNavigation();
+        renderActivePage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function navigateRelative(delta) {
+      const idx = PAGES_META.findIndex(function(p) { return p.id === appState.activePage; });
+      if (idx + delta >= 0 && idx + delta < PAGES_META.length) {
+        switchPage(PAGES_META[idx + delta].id);
+      }
+    }
+
+    function getOfficialKleLogoSvg(compact) {
+      if (compact) {
+        return '<svg viewBox="0 0 110 110" class="w-10 h-10 rounded-lg shadow-sm shrink-0" xmlns="http://www.w3.org/2000/svg" aria-label="KLE Tech Emblem">' +
+          '<rect width="110" height="110" rx="14" fill="#D71920"></rect>' +
+          '<circle cx="84" cy="24" r="8.5" fill="#FFFFFF"></circle>' +
+          '<path d="M22 66 C34 72, 66 64, 83 36 C74 30, 56 26, 40 33 C25 40, 21 56, 33 61 C44 65, 65 53, 73 41 C63 48, 45 55, 36 52 C29 49, 32 40, 44 36 C56 32, 70 35, 76 39 C61 58, 36 65, 20 62 Z" fill="#FFFFFF"></path>' +
+          '<path d="M23 68 C42 74, 68 74, 85 71 C66 77, 40 77, 21 71 Z" fill="#FFFFFF"></path>' +
+          '<line x1="6" y1="81" x2="104" y2="81" stroke="#FFFFFF" stroke-width="2.5"></line>' +
+          '<text x="55" y="99" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="17">KLE TECH</text>' +
+        '</svg>';
+      }
+      return '<svg viewBox="0 0 760 155" class="w-full max-w-[540px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KLE Technological University">' +
+        '<rect x="6" y="10" width="132" height="132" rx="16" fill="#D71920"></rect>' +
+        '<circle cx="107" cy="39" r="10.5" fill="#FFFFFF"></circle>' +
+        '<path d="M28 88 C43 96, 84 86, 106 53 C94 45, 72 40, 51 49 C32 58, 27 77, 42 83 C56 88, 83 73, 93 58 C80 67, 57 76, 46 72 C37 68, 41 57, 56 52 C71 47, 89 51, 97 56 C78 79, 46 88, 25 84 Z" fill="#FFFFFF"></path>' +
+        '<path d="M29 91 C54 98, 86 98, 108 94 C84 102, 51 102, 27 95 Z" fill="#FFFFFF"></path>' +
+        '<line x1="12" y1="107" x2="132" y2="107" stroke="#FFFFFF" stroke-width="3"></line>' +
+        '<text x="72" y="130" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="21">KLE TECH</text>' +
+        '<text x="158" y="68" fill="#111111" font-family="Georgia, serif" font-weight="700" font-size="56">KLE Technological</text>' +
+        '<text x="158" y="131" fill="#111111" font-family="Georgia, serif" font-weight="700" font-size="58">University</text>' +
+        '<line x1="487" y1="84" x2="487" y2="137" stroke="#D71920" stroke-width="4.5"></line>' +
+        '<text x="504" y="106" fill="#1A1A1A" font-family="Montserrat, sans-serif" font-weight="500" font-size="21.5">Creating Value,</text>' +
+        '<text x="504" y="133" fill="#1A1A1A" font-family="Montserrat, sans-serif" font-weight="500" font-size="21.5">Leveraging Knowledge</text>' +
+      '</svg>';
+    }
+
+    function renderActivePage() {
+      const container = document.getElementById('pageContainer');
+      const headerLogo = document.getElementById('headerLogoContainer');
+      if (headerLogo) headerLogo.innerHTML = getOfficialKleLogoSvg(true);
+      const id = appState.activePage;
+
+      if (id === 'home') container.innerHTML = renderHomePage();
+      else if (id === 'outcomes') container.innerHTML = renderOutcomesPage();
+      else if (['ch1', 'ch2', 'ch3', 'ch4', 'ch5'].includes(id)) container.innerHTML = renderChapterPage(id);
+      else if (id === 'labs') {
+        container.innerHTML = renderLabsPage();
+        setTimeout(function() { renderAllPdfPreviews('labs'); }, 40);
+      }
+      else if (id === 'matlab') container.innerHTML = renderMatlabPage();
+      else if (id === 'selflearn') {
+        container.innerHTML = renderSelfLearningPage();
+        setTimeout(function() { renderAllPdfPreviews('selflearn'); }, 40);
+      }
+      else if (id === 'certificate') {
+        container.innerHTML = renderCertificatePage();
+        setTimeout(function() { renderAllPdfPreviews('certificate'); }, 40);
+      }
+      else if (id === 'conclusion') container.innerHTML = renderConclusionPage();
+    }
+
+    function renderHomePage() {
+      const h = appState.home;
+      const cardsHtml = PAGES_META.slice(1).map(function(p, i) {
+        return '<button type="button" onclick="switchPage(\'' + p.id + '\')" class="glass-card p-4 rounded-2xl text-left hover:border-brandGold hover:-translate-y-0.5 transition-all group">' +
+          '<div class="flex items-center justify-between mb-2">' +
+            '<span class="w-8 h-8 rounded-xl plum-banner flex items-center justify-center text-brandGold text-xs font-bold">' +
+              '<i class="fa-solid ' + p.icon + '"></i>' +
+            '</span>' +
+            '<span class="font-nav text-xs font-bold text-brandAquaDark group-hover:text-brandGold transition">Page ' + (i + 2) + ' →</span>' +
+          '</div>' +
+          '<p class="font-serif font-bold text-brandSlate text-base">' + p.title + '</p>' +
+          '<p class="text-xs text-stone-500 truncate mt-0.5">' + p.subtitle + '</p>' +
+        '</button>';
+      }).join('');
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="glass-card rounded-3xl px-6 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+          '<div class="flex-1 min-w-0">' +
+            getOfficialKleLogoSvg(false) +
+            '<div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-nav font-bold text-brandSlate">' +
+              '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brandAqua/15 border border-brandAqua/40 text-brandSlate">' +
+                '<i class="fa-solid fa-location-dot text-[#D71920]"></i>' +
+                '<span>' + escapeHtml(h.campus) + '</span>' +
+              '</span>' +
+              '<span class="text-brandGold hidden sm:inline">•</span>' +
+              '<span class="text-brandAquaDark font-semibold">Department of Electronics &amp; Communication Engineering</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-10 shadow-lg border border-brandAqua/50 relative overflow-hidden">' +
+          '<div class="relative z-10 max-w-3xl space-y-3">' +
+            '<span class="font-nav inline-flex items-center gap-2 px-3.5 py-1 rounded-full plum-banner text-brandGold text-xs font-bold tracking-wide uppercase border border-brandGold/40">' +
+              '<i class="fa-solid fa-square-root-variable"></i>' +
+              'Student Academic Portfolio' +
+            '</span>' +
+            '<h1 class="font-script text-5xl sm:text-7xl font-normal text-brandSlate leading-tight pt-1">' + escapeHtml(h.mainHeader) + '</h1>' +
+            '<div class="w-24 h-1 rounded-full bg-brandGold"></div>' +
+            '<p class="text-sm sm:text-base font-medium text-brandSlate/85 pt-1">' + escapeHtml(h.tagline) + '</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="glass-card rounded-3xl p-6 sm:p-8">' +
+          '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-brandAqua/25">' +
+            '<div class="flex items-center gap-4">' +
+              '<div class="w-16 h-16 rounded-2xl plum-banner border border-brandGold/50 flex items-center justify-center text-brandGold font-serif font-bold text-2xl shadow-md shrink-0">KA</div>' +
+              '<div>' +
+                '<p class="font-nav text-xs font-bold uppercase tracking-wider text-brandAquaDark">Student Profile</p>' +
+                '<h2 class="font-serif text-2xl font-bold text-brandSlate">' + escapeHtml(h.studentName) + '</h2>' +
+                '<p class="text-sm text-brandSlate/75">' + escapeHtml(h.university) + ', ' + escapeHtml(h.campus) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-brandGraySoft border border-brandAqua/45 self-start md:self-center">' +
+              '<i class="fa-solid fa-chalkboard-user text-brandGold"></i>' +
+              '<div class="text-xs">' +
+                '<span class="font-nav text-stone-500 block">Faculty Guide</span>' +
+                '<span class="font-serif font-bold text-brandSlate text-sm">' + escapeHtml(h.professor) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-6">' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Full Name</span><p class="text-sm font-bold text-brandSlate">' + escapeHtml(h.studentName) + '</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Roll No.</span><p class="text-sm font-bold text-brandAquaDark">' + escapeHtml(h.rollNo) + '</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">USN No.</span><p class="text-sm font-bold text-brandSlate font-mono">' + escapeHtml(h.usn) + '</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Division</span><p class="text-sm font-bold text-brandGold">' + escapeHtml(h.division) + '</p></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">' +
+          '<div class="flex items-center gap-2.5">' +
+            '<span class="w-2.5 h-7 rounded-full bg-brandGold"></span>' +
+            '<h3 class="font-serif text-xl font-bold text-brandSlate">' + escapeHtml(h.aboutHeading) + '</h3>' +
+          '</div>' +
+          '<p class="text-brandSlate/85 leading-relaxed text-base">' + escapeHtml(h.aboutText) + '</p>' +
+        '</div>' +
+
+        '<div class="space-y-3">' +
+          '<h3 class="font-nav text-sm font-bold uppercase tracking-wider text-brandSlate/75 px-1">Portfolio Sections (Pages 2–12)</h3>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">' + cardsHtml + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderOutcomesPage() {
+      const o = appState.outcomes;
+      const itemsHtml = o.chapters.map(function(ch) {
+        return '<div class="space-y-2">' +
+          '<h2 class="font-serif text-lg sm:text-xl font-bold text-brandSlate">' + escapeHtml(ch.label) + '</h2>' +
+          '<div class="min-h-[96px] p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40 text-brandSlate/90 leading-relaxed text-sm sm:text-base whitespace-pre-wrap">' + escapeHtml(ch.content) + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+          '<div>' +
+            '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 2 • Syllabus Outcomes</span>' +
+            '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(o.mainHeader) + '</h1>' +
+          '</div>' +
+          '<div class="bg-white/95 px-5 py-3.5 rounded-2xl border border-brandAqua/50 shadow-sm shrink-0">' +
+            '<span class="font-nav text-[11px] font-bold uppercase tracking-wider text-brandAquaDark block">Course Professor</span>' +
+            '<p class="font-serif text-base font-bold text-brandSlate mt-0.5">' + escapeHtml(o.professorName) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl p-6 sm:p-9 space-y-6">' + itemsHtml + '</div>' +
+      '</div>';
+    }
+
+    function renderChapterPage(chId) {
+      const ch = appState.chapters[chId];
+      const pageNum = PAGES_META.findIndex(function(p) { return p.id === chId; }) + 1;
+      const images = Array.isArray(ch.images) ? ch.images : [];
+      const galleryHtml = images.length === 0
+        ? '<label class="block border-2 border-dashed border-brandAqua/55 hover:border-brandGold rounded-2xl p-8 text-center bg-brandGraySoft hover:bg-brandAqua/10 transition cursor-pointer">' +
+            '<div class="w-12 h-12 rounded-2xl bg-brandAqua/20 text-brandAquaDark mx-auto flex items-center justify-center text-xl mb-3">' +
+              '<i class="fa-regular fa-image"></i>' +
+            '</div>' +
+            '<p class="text-sm font-semibold text-brandSlate">Space reserved for ' + escapeHtml(ch.subHeading) + ' picture</p>' +
+            '<p class="text-xs text-stone-500 mt-1">Click here to upload PNG, JPG, or JPEG images</p>' +
+            '<input type="file" accept="image/*" multiple class="hidden" onchange="handleChapterImageUpload(\'' + chId + '\', this.files)" />' +
+          '</label>'
+        : '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+            images.map(function(img, imgIdx) {
+              return '<div class="rounded-2xl bg-white border border-brandAqua/45 overflow-hidden shadow-sm flex flex-col">' +
+                '<div class="relative bg-stone-900/5 flex items-center justify-center overflow-hidden max-h-80">' +
+                  '<img src="' + img.dataUrl + '" alt="' + escapeHtml(img.caption) + '" class="w-full h-auto object-contain" />' +
+                  '<button type="button" onclick="removeChapterImage(\'' + chId + '\', ' + imgIdx + ')" title="Remove image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-brandSlate/85 text-white hover:bg-rose-700 flex items-center justify-center text-xs transition">' +
+                    '<i class="fa-solid fa-trash"></i>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="p-3.5 bg-white">' +
+                  '<p class="text-xs font-medium text-brandSlate">' + escapeHtml(img.caption) + '</p>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60">' +
+          '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page ' + pageNum + ' • Course Module</span>' +
+          '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(ch.mainHeader) + '</h1>' +
+          '<h2 class="font-serif text-xl sm:text-2xl font-semibold text-brandAquaDark mt-1">' + escapeHtml(ch.subHeading) + '</h2>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl p-6 sm:p-9 space-y-7">' +
+          '<p class="text-brandSlate/85 leading-relaxed text-base">' + escapeHtml(ch.overview) + '</p>' +
+          '<div class="space-y-2">' +
+            '<p class="font-nav text-xs font-bold uppercase tracking-wider text-brandAquaDark">' + escapeHtml(ch.keyTopicLabel) + '</p>' +
+            '<div class="equation-box rounded-2xl bg-gradient-to-br from-[#2D103B] via-[#230D2E] to-[#3B174D] px-6 py-7 text-center shadow-lg border border-brandGold/55">' +
+              '<p class="font-serif italic font-semibold text-xl sm:text-3xl tracking-wide text-[#EAE0DD]" style="text-shadow: 0 0 16px rgba(234, 224, 221, 0.25), 0 1px 2px rgba(0, 0, 0, 0.6);">' + escapeHtml(ch.formula) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-2">' +
+            '<h3 class="font-nav text-xs font-bold uppercase tracking-widest text-brandAquaDark">Notes, Derivations &amp; Real-Life Uses</h3>' +
+            '<div class="min-h-[160px] p-5 rounded-2xl bg-brandGraySoft border border-brandAqua/40 text-brandSlate/90 leading-relaxed text-sm sm:text-base whitespace-pre-wrap">' + escapeHtml(ch.notes) + '</div>' +
+          '</div>' +
+          '<hr class="border-brandAqua/25" />' +
+          '<div class="space-y-4">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div>' +
+                '<h3 class="font-serif text-lg font-bold text-brandSlate flex items-center gap-2">' +
+                  '<i class="fa-solid fa-images text-brandGold"></i>' +
+                  '<span>Chapter Picture &amp; Handwritten Solutions</span>' +
+                '</h3>' +
+                '<p class="text-xs text-stone-500 mt-0.5">Add graphs, equation snapshots, or photos of handwritten derivations.</p>' +
+              '</div>' +
+              '<label class="font-nav inline-flex items-center gap-2 px-4 py-2.5 rounded-xl plum-banner text-brandGold font-bold text-xs cursor-pointer shadow-sm hover:opacity-95 transition self-start">' +
+                '<i class="fa-solid fa-cloud-arrow-up"></i>' +
+                '<span>Add Picture</span>' +
+                '<input type="file" accept="image/*" multiple class="hidden" onchange="handleChapterImageUpload(\'' + chId + '\', this.files)" />' +
+              '</label>' +
+            '</div>' +
+            galleryHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function handleChapterImageUpload(chId, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      if (!Array.isArray(appState.chapters[chId].images)) {
+        appState.chapters[chId].images = [];
+      }
+      Array.from(fileList).forEach(function(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          appState.chapters[chId].images.push({
+            id: Date.now() + Math.random(),
+            caption: 'Figure: ' + file.name.replace(/\.[^/.]+$/, ''),
+            dataUrl: e.target.result
+          });
+          persistState();
+          renderActivePage();
+          showToast('Picture added');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeChapterImage(chId, imgIdx) {
+      if (!Array.isArray(appState.chapters[chId].images)) return;
+      appState.chapters[chId].images.splice(imgIdx, 1);
+      persistState();
+      renderActivePage();
+      showToast('Picture removed');
+    }
+
+    function renderLabsPage() {
+      const l = appState.labs;
+      const pdfs = Array.isArray(l.pdfs) ? l.pdfs : [];
+      const pdfListHtml = pdfs.length === 0
+        ? '<label class="block border-2 border-dashed border-brandAqua/55 hover:border-brandGold rounded-2xl p-8 text-center bg-brandGraySoft hover:bg-brandAqua/10 transition cursor-pointer">' +
+            '<div class="w-14 h-14 rounded-2xl plum-banner text-brandGold mx-auto flex items-center justify-center text-2xl mb-3 shadow-md">' +
+              '<i class="fa-solid fa-file-pdf"></i>' +
+            '</div>' +
+            '<p class="font-serif text-lg font-bold text-brandSlate">Click to Upload Lab Assessment PDFs</p>' +
+            '<p class="text-xs text-stone-500 mt-1">Supports multiple PDF files • Renders all pages inline so contents are visible</p>' +
+            '<input type="file" accept="application/pdf" multiple class="hidden" onchange="handlePdfUpload(\'labs\', this.files)" />' +
+          '</label>'
+        : '<div class="space-y-6">' +
+            pdfs.map(function(pdf, idx) {
+              return '<div class="rounded-2xl bg-brandGraySoft border border-brandAqua/45 p-5 space-y-4">' +
+                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-brandAqua/25">' +
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-10 h-10 rounded-xl plum-banner text-brandGold flex items-center justify-center text-lg shrink-0">' +
+                      '<i class="fa-solid fa-file-pdf"></i>' +
+                    '</div>' +
+                    '<div>' +
+                      '<h3 class="font-serif font-bold text-brandSlate text-base">' + escapeHtml(pdf.title) + '</h3>' +
+                      '<p class="font-mono text-xs text-stone-500">' + escapeHtml(pdf.fileName) + ' • ' + escapeHtml(pdf.sizeLabel) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="font-nav flex items-center gap-2">' +
+                    '<button type="button" onclick="openPdfInNewTab(\'labs\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandSlate border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-up-right-from-square"></i> Open Tab' +
+                    '</button>' +
+                    '<a href="' + pdf.dataUrl + '" download="' + escapeHtml(pdf.fileName) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandAquaDark border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-download"></i> Download' +
+                    '</a>' +
+                    '<button type="button" onclick="removePdf(\'labs\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-700 hover:text-white transition">' +
+                      '<i class="fa-solid fa-trash"></i> Remove' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="pdf-viewer-labs-' + idx + '" class="w-full max-h-[600px] overflow-y-auto rounded-xl border border-brandAqua/30 bg-stone-900/10 p-4 flex flex-col items-center gap-4">' +
+                  '<div class="py-10 text-center font-mono text-xs text-brandSlate">Rendering PDF pages...</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+          '<div>' +
+            '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 8 • Practical Assessments</span>' +
+            '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(l.mainHeader) + '</h1>' +
+            '<h2 class="font-serif text-lg sm:text-xl font-semibold text-brandAquaDark mt-1">' + escapeHtml(l.subHeading) + '</h2>' +
+          '</div>' +
+          '<label class="font-nav shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl plum-banner text-brandGold font-bold text-xs cursor-pointer shadow-md hover:opacity-95 transition self-start sm:self-center">' +
+            '<i class="fa-solid fa-file-arrow-up"></i>' +
+            '<span>Upload Assessment PDF</span>' +
+            '<input type="file" accept="application/pdf" multiple class="hidden" onchange="handlePdfUpload(\'labs\', this.files)" />' +
+          '</label>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">' +
+          '<p class="text-sm text-brandSlate/85 leading-relaxed">' + escapeHtml(l.instructions) + '</p>' +
+          '<div class="rounded-2xl bg-brandGraySoft border border-brandAqua/45 p-5 sm:p-6 space-y-3">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="w-2.5 h-6 rounded-full bg-brandGold"></span>' +
+              '<h3 class="font-serif text-lg sm:text-xl font-bold text-brandSlate">Why We Use MATLAB in Lab Assessments</h3>' +
+            '</div>' +
+            '<p class="text-sm sm:text-base text-brandSlate/85 leading-relaxed">In our calculus labs, we used MATLAB because it turns long hand calculations into fast, clear, and repeatable results. Instead of spending hours doing algebra, derivatives, or numerical loops by hand, I could test ideas right away and double-check my answers.</p>' +
+            '<ul class="space-y-2 text-sm text-brandSlate/90 leading-relaxed">' +
+              '<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brandAquaDark mt-2 shrink-0"></span><span><strong class="font-bold text-brandSlate">Visualizing Functions &amp; Curves:</strong> Commands like <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">fplot</code> and <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">scatter</code> made it easy to spot intercepts, growth/decay trends, and oscillation peaks.</span></li>' +
+              '<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brandAquaDark mt-2 shrink-0"></span><span><strong class="font-bold text-brandSlate">Symbolic &amp; Numerical Accuracy:</strong> Using <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">syms</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">diff</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">solve</code>, and <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">int</code> helped verify extrema, Newton-Raphson roots, Riemann sums, and volumes of revolution.</span></li>' +
+              '<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brandAquaDark mt-2 shrink-0"></span><span><strong class="font-bold text-brandSlate">Engineering Readiness:</strong> Writing <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-brandAqua/35 text-brandAquaDark">.m</code> scripts builds practical habits for ECE labs—where modeling signals, checking approximations, and documenting results matter just as much as theory.</span></li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="space-y-4">' +
+            '<h3 class="font-serif text-lg font-bold text-brandSlate flex items-center gap-2"><i class="fa-solid fa-file-pdf text-brandGold"></i><span>Attached Lab Assessment PDFs</span></h3>' +
+            pdfListHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderMatlabPage() {
+      const m = appState.matlab;
+      const groupsHtml = m.groups.map(function(grp, gIdx) {
+        const activeFileObj = grp.files.find(function(f) { return f.name === grp.activeFile; }) || grp.files[0];
+        const activeFileIdx = grp.files.findIndex(function(f) { return f.name === activeFileObj.name; });
+
+        const chipsHtml = grp.files.map(function(file) {
+          const isSelected = file.name === activeFileObj.name;
+          const cls = isSelected
+            ? 'bg-brandSlate text-brandGold border-brandGold/60 shadow-sm'
+            : 'bg-brandGraySoft text-brandAquaDark border-brandAqua/50 hover:border-brandGold hover:bg-brandAqua/20';
+          return '<button type="button" onclick="selectMatlabGroupFile(' + gIdx + ', \'' + escapeHtml(file.name) + '\')" class="font-mono text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ' + cls + '">' + escapeHtml(file.name) + '</button>';
+        }).join('');
+
+        const bulletsHtml = grp.bullets.map(function(b) {
+          const allFiles = [b.file].concat(b.extraFiles || []);
+          const links = allFiles.map(function(fn) {
+            return '<button type="button" onclick="selectMatlabGroupFile(' + gIdx + ', \'' + escapeHtml(fn) + '\')" class="font-mono text-xs text-brandAquaDark font-semibold bg-brandGraySoft px-1.5 py-0.5 rounded border border-brandAqua/40 hover:bg-brandAqua/25 transition">' + escapeHtml(fn) + '</button>';
+          }).join(', ');
+          return '<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brandGold mt-2 shrink-0"></span><div class="flex-1"><strong class="font-bold text-brandSlate">' + b.label + '</strong> (' + links + '): <span>' + b.text + '</span></div></li>';
+        }).join('');
+
+        return '<div class="glass-card rounded-3xl p-5 sm:p-7 shadow-sm">' +
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
+            '<div class="lg:col-span-5 space-y-4">' +
+              '<h3 class="font-serif text-lg sm:text-xl font-bold text-brandSlate leading-snug">' + escapeHtml(grp.title) + '</h3>' +
+              '<div class="flex flex-wrap items-center gap-2">' + chipsHtml + '</div>' +
+              '<ul class="space-y-3 pt-1 text-sm text-brandSlate/90 leading-relaxed">' + bulletsHtml + '</ul>' +
+            '</div>' +
+            '<div class="lg:col-span-7">' +
+              '<div class="equation-box rounded-2xl bg-equationDark text-brandGray shadow-md border border-brandGold/40 overflow-hidden">' +
+                '<div class="flex items-center justify-between px-4 py-3 bg-brandSlate/95 border-b border-white/10">' +
+                  '<div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brandGold"></span><span class="font-mono text-xs font-semibold text-brandGray">' + escapeHtml(activeFileObj.name) + '</span></div>' +
+                  '<button type="button" onclick="copyMatlabGroupCode(' + gIdx + ', ' + activeFileIdx + ', this)" class="font-nav inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-brandGold hover:text-brandSlate text-white text-xs font-semibold border border-white/15 transition"><i class="fa-regular fa-copy"></i><span>Copy</span></button>' +
+                '</div>' +
+                '<div class="p-4 sm:p-5 overflow-x-auto max-h-[430px] overflow-y-auto">' +
+                  '<pre class="font-mono text-xs sm:text-[13px] text-amber-100 leading-relaxed whitespace-pre">' + escapeHtml(activeFileObj.code) + '</pre>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+          '<div>' +
+            '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 9 • Computational Lab</span>' +
+            '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(m.mainHeader) + '</h1>' +
+            '<h2 class="font-serif text-base sm:text-lg font-semibold text-brandAquaDark mt-1">' + escapeHtml(m.subHeading) + '</h2>' +
+          '</div>' +
+          '<div class="font-nav shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-brandSlate text-brandGold font-bold text-xs uppercase tracking-wider shadow-sm self-start sm:self-center border border-brandGold/40">' +
+            '<i class="fa-solid fa-square-root-variable text-sm"></i><span>MATLAB Scripts</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="space-y-6">' + groupsHtml + '</div>' +
+      '</div>';
+    }
+
+    function renderSelfLearningPage() {
+      const s = appState.selflearn;
+      const pdfs = Array.isArray(s.pdfs) ? s.pdfs : [];
+      const itemsHtml = s.items.map(function(item) {
+        return '<div class="rounded-2xl bg-brandGraySoft border border-brandAqua/45 p-4 sm:p-5 space-y-2 shadow-sm">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full plum-banner text-brandGold">' + escapeHtml(item.num) + '</span>' +
+            '<span class="font-mono text-[11px] font-semibold text-brandAquaDark truncate">' + escapeHtml(item.model) + '</span>' +
+          '</div>' +
+          '<h4 class="font-serif font-bold text-brandSlate text-base">' + escapeHtml(item.title) + '</h4>' +
+          '<p class="font-mono text-xs text-brandSlate/85 bg-white px-3 py-1.5 rounded-xl border border-brandAqua/35">' + escapeHtml(item.result) + '</p>' +
+          '<p class="text-xs sm:text-sm text-brandSlate/80 leading-relaxed">' + escapeHtml(item.takeaway) + '</p>' +
+        '</div>';
+      }).join('');
+
+      const pdfListHtml = pdfs.length === 0
+        ? '<label class="block border-2 border-dashed border-brandAqua/55 hover:border-brandGold rounded-2xl p-8 text-center bg-brandGraySoft hover:bg-brandAqua/10 transition cursor-pointer">' +
+            '<div class="w-14 h-14 rounded-2xl plum-banner text-brandGold mx-auto flex items-center justify-center text-2xl mb-3 shadow-md">' +
+              '<i class="fa-solid fa-file-pdf"></i>' +
+            '</div>' +
+            '<p class="font-serif text-lg font-bold text-brandSlate">Click to Upload Self-Learning / GeoGebra PDFs</p>' +
+            '<p class="text-xs text-stone-500 mt-1">Supports multiple PDF files • Renders all pages inline so contents are visible</p>' +
+            '<input type="file" accept="application/pdf" multiple class="hidden" onchange="handlePdfUpload(\'selflearn\', this.files)" />' +
+          '</label>'
+        : '<div class="space-y-6">' +
+            pdfs.map(function(pdf, idx) {
+              return '<div class="rounded-2xl bg-brandGraySoft border border-brandAqua/45 p-5 space-y-4">' +
+                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-brandAqua/25">' +
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-10 h-10 rounded-xl plum-banner text-brandGold flex items-center justify-center text-lg shrink-0">' +
+                      '<i class="fa-solid fa-file-pdf"></i>' +
+                    '</div>' +
+                    '<div>' +
+                      '<h3 class="font-serif font-bold text-brandSlate text-base">' + escapeHtml(pdf.title) + '</h3>' +
+                      '<p class="font-mono text-xs text-stone-500">' + escapeHtml(pdf.fileName) + ' • ' + escapeHtml(pdf.sizeLabel) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="font-nav flex items-center gap-2">' +
+                    '<button type="button" onclick="openPdfInNewTab(\'selflearn\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandSlate border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-up-right-from-square"></i> Open Tab' +
+                    '</button>' +
+                    '<a href="' + pdf.dataUrl + '" download="' + escapeHtml(pdf.fileName) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandAquaDark border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-download"></i> Download' +
+                    '</a>' +
+                    '<button type="button" onclick="removePdf(\'selflearn\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-700 hover:text-white transition">' +
+                      '<i class="fa-solid fa-trash"></i> Remove' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="pdf-viewer-selflearn-' + idx + '" class="w-full max-h-[600px] overflow-y-auto rounded-xl border border-brandAqua/30 bg-stone-900/10 p-4 flex flex-col items-center gap-4">' +
+                  '<div class="py-10 text-center font-mono text-xs text-brandSlate">Rendering PDF pages...</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+          '<div>' +
+            '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 10 • Self-Learning &amp; GeoGebra</span>' +
+            '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(s.mainHeader) + '</h1>' +
+            '<h2 class="font-serif text-lg sm:text-xl font-semibold text-brandAquaDark mt-1">' + escapeHtml(s.subHeading) + '</h2>' +
+          '</div>' +
+          '<label class="font-nav shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl plum-banner text-brandGold font-bold text-xs cursor-pointer shadow-md hover:opacity-95 transition self-start sm:self-center">' +
+            '<i class="fa-solid fa-file-arrow-up"></i>' +
+            '<span>Upload GeoGebra PDF</span>' +
+            '<input type="file" accept="application/pdf" multiple class="hidden" onchange="handlePdfUpload(\'selflearn\', this.files)" />' +
+          '</label>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">' +
+          '<p class="text-sm text-brandSlate/85 leading-relaxed">' + escapeHtml(s.instructions) + '</p>' +
+          '<div class="space-y-2">' +
+            '<h3 class="font-nav text-xs font-bold uppercase tracking-widest text-brandAquaDark">Self-Learning Overview &amp; Notes</h3>' +
+            '<div class="min-h-[88px] p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40 text-brandSlate/90 leading-relaxed text-sm sm:text-base whitespace-pre-wrap">' + escapeHtml(s.notes) + '</div>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h3 class="font-serif text-lg font-bold text-brandSlate flex items-center gap-2"><i class="fa-solid fa-chart-area text-brandGold"></i><span>Completed GeoGebra Self-Learning Assignments (Q1 – Q10)</span></h3>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + itemsHtml + '</div>' +
+          '</div>' +
+          '<div class="space-y-4 pt-2">' +
+            '<h3 class="font-serif text-lg font-bold text-brandSlate flex items-center gap-2"><i class="fa-solid fa-file-pdf text-brandGold"></i><span>Attached Self-Learning PDFs</span></h3>' +
+            pdfListHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function handlePdfUpload(section, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      if (!appState[section]) return;
+      if (!Array.isArray(appState[section].pdfs)) appState[section].pdfs = [];
+      Array.from(fileList).forEach(function(file) {
+        if (file.type !== 'application/pdf') {
+          showToast('Please select valid PDF files only');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const nextNum = appState[section].pdfs.length + 1;
+          const kbSize = Math.max(1, Math.round(file.size / 1024));
+          const titlePrefix = section === 'labs' ? 'Lab ' + nextNum + ' Assessment' : 'Self-Learning Sheet ' + nextNum;
+          appState[section].pdfs.push({
+            id: Date.now() + Math.random(),
+            title: titlePrefix,
+            fileName: file.name,
+            sizeLabel: kbSize > 1024 ? (kbSize / 1024).toFixed(1) + ' MB' : kbSize + ' KB',
+            dataUrl: e.target.result
+          });
+          persistState();
+          renderActivePage();
+          showToast('Uploaded ' + file.name);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removePdf(section, idx) {
+      if (!appState[section] || !Array.isArray(appState[section].pdfs)) return;
+      appState[section].pdfs.splice(idx, 1);
+      persistState();
+      renderActivePage();
+      showToast('PDF removed');
+    }
+
+    function renderAllPdfPreviews(section) {
+      const target = appState[section];
+      if (!target || !Array.isArray(target.pdfs) || target.pdfs.length === 0) return;
+      target.pdfs.forEach(function(pdfObj, i) {
+        const container = document.getElementById('pdf-viewer-' + section + '-' + i);
+        if (!container) return;
+        if (!pdfObj || !pdfObj.dataUrl || pdfObj.dataUrl.indexOf(',') === -1) {
+          container.innerHTML = '<p class="text-xs text-brandSlate py-6 text-center">PDF data missing. Please re-upload ' + escapeHtml(pdfObj ? pdfObj.fileName : 'this PDF') + '.</p>';
+          return;
+        }
+        try {
+          const base64 = pdfObj.dataUrl.split(',')[1];
+          const binaryStr = atob(base64);
+          const bytes = new Uint8Array(binaryStr.length);
+          for (let j = 0; j < binaryStr.length; j++) bytes[j] = binaryStr.charCodeAt(j);
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          const blobUrl = URL.createObjectURL(blob);
+
+          if (window.pdfjsLib) {
+            container.innerHTML = '<div class="py-6 text-center font-mono text-xs text-brandSlate">Rendering PDF pages...</div>';
+            pdfjsLib.getDocument({ data: bytes }).promise.then(function(pdfDoc) {
+              container.innerHTML = '';
+              const maxPages = Math.min(pdfDoc.numPages, 20);
+              const renderNext = function(pageNum) {
+                if (pageNum > maxPages) return;
+                pdfDoc.getPage(pageNum).then(function(page) {
+                  const viewport = page.getViewport({ scale: 1.35 });
+                  const canvas = document.createElement('canvas');
+                  const ctx = canvas.getContext('2d');
+                  canvas.height = viewport.height;
+                  canvas.width = viewport.width;
+                  canvas.className = 'max-w-full h-auto rounded-lg shadow-md bg-white';
+                  container.appendChild(canvas);
+                  page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function() {
+                    renderNext(pageNum + 1);
+                  });
+                });
+              };
+              renderNext(1);
+            }).catch(function() {
+              container.innerHTML =
+                '<iframe src="' + blobUrl + '" class="w-full h-[600px] rounded-xl bg-white border-0" title="' + escapeHtml(pdfObj.fileName) + '"></iframe>';
+            });
+          } else {
+            container.innerHTML =
+              '<iframe src="' + blobUrl + '" class="w-full h-[600px] rounded-xl bg-white border-0" title="' + escapeHtml(pdfObj.fileName) + '"></iframe>';
+          }
+        } catch (err) {
+          container.innerHTML = '<p class="text-xs text-brandSlate py-6 text-center">Inline preview unavailable. Click <strong>Open Tab</strong> or <strong>Download</strong> above.</p>';
+        }
+      });
+    }
+
+    function openPdfInNewTab(section, idx) {
+      const pdfObj = appState[section] && appState[section].pdfs && appState[section].pdfs[idx];
+      if (!pdfObj) return;
+      try {
+        const base64 = pdfObj.dataUrl.split(',')[1];
+        const binaryStr = atob(base64);
+        const bytes = new Uint8Array(binaryStr.length);
+        for (let j = 0; j < binaryStr.length; j++) bytes[j] = binaryStr.charCodeAt(j);
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        window.open(URL.createObjectURL(blob), '_blank');
+      } catch (err) {
+        showToast('Could not open PDF');
+      }
+    }
+
+    function renderCertificatePage() {
+      const cert = appState.certificate;
+      const pdfs = Array.isArray(cert.pdfs) ? cert.pdfs : [];
+      const pdfListHtml = pdfs.length === 0
+        ? '<label class="block border-2 border-dashed border-brandAqua/55 hover:border-brandGold rounded-2xl p-6 text-center bg-brandGraySoft hover:bg-brandAqua/10 transition cursor-pointer">' +
+            '<div class="w-12 h-12 rounded-2xl plum-banner text-brandGold mx-auto flex items-center justify-center text-xl mb-2 shadow-md">' +
+              '<i class="fa-solid fa-file-pdf"></i>' +
+            '</div>' +
+            '<p class="font-serif text-base font-bold text-brandSlate">Attach Original Certificate PDF (gettingstarted_certificate.pdf)</p>' +
+            '<p class="text-xs text-stone-500 mt-1">Click to upload and preview the original MathWorks PDF inline</p>' +
+            '<input type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(\'certificate\', this.files)" />' +
+          '</label>'
+        : '<div class="space-y-6">' +
+            pdfs.map(function(pdf, idx) {
+              return '<div class="rounded-2xl bg-brandGraySoft border border-brandAqua/45 p-5 space-y-4">' +
+                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-brandAqua/25">' +
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-10 h-10 rounded-xl plum-banner text-brandGold flex items-center justify-center text-lg shrink-0">' +
+                      '<i class="fa-solid fa-file-pdf"></i>' +
+                    '</div>' +
+                    '<div>' +
+                      '<h3 class="font-serif font-bold text-brandSlate text-base">' + escapeHtml(pdf.title) + '</h3>' +
+                      '<p class="font-mono text-xs text-stone-500">' + escapeHtml(pdf.fileName) + ' • ' + escapeHtml(pdf.sizeLabel) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="font-nav flex items-center gap-2">' +
+                    '<button type="button" onclick="openPdfInNewTab(\'certificate\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandSlate border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-up-right-from-square"></i> Open Tab' +
+                    '</button>' +
+                    '<a href="' + pdf.dataUrl + '" download="' + escapeHtml(pdf.fileName) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-brandAquaDark border border-brandAqua/50 text-xs font-bold hover:border-brandGold transition">' +
+                      '<i class="fa-solid fa-download"></i> Download' +
+                    '</a>' +
+                    '<button type="button" onclick="removePdf(\'certificate\', ' + idx + ')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-700 hover:text-white transition">' +
+                      '<i class="fa-solid fa-trash"></i> Remove' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="pdf-viewer-certificate-' + idx + '" class="w-full max-h-[600px] overflow-y-auto rounded-xl border border-brandAqua/30 bg-stone-900/10 p-4 flex flex-col items-center gap-4">' +
+                  '<div class="py-10 text-center font-mono text-xs text-brandSlate">Rendering PDF pages...</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+          '<div>' +
+            '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 11 • Certification</span>' +
+            '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(cert.mainHeader) + '</h1>' +
+            '<h2 class="font-serif text-base sm:text-lg font-semibold text-brandAquaDark mt-1">' + escapeHtml(cert.subHeading) + '</h2>' +
+          '</div>' +
+          '<label class="font-nav shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl plum-banner text-brandGold font-bold text-xs cursor-pointer shadow-md hover:opacity-95 transition self-start sm:self-center border border-brandGold/40">' +
+            '<i class="fa-solid fa-file-arrow-up"></i>' +
+            '<span>Upload Certificate PDF</span>' +
+            '<input type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(\'certificate\', this.files)" />' +
+          '</label>' +
+        '</div>' +
+
+        '<div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">' +
+          '<div class="rounded-2xl p-2 bg-gradient-to-br from-[#B9955B]/60 via-[#9B709F]/35 to-[#3B174D]/50 shadow-lg">' +
+            '<div class="rounded-xl bg-white border-2 border-brandGold/70 p-8 sm:p-12 text-center space-y-5 relative overflow-hidden">' +
+              '<div class="flex items-center justify-center gap-2 text-brandAquaDark font-nav text-xs sm:text-sm font-bold uppercase tracking-widest">' +
+                '<i class="fa-solid fa-square-root-variable text-brandGold"></i>' +
+                '<span>MathWorks | Training Services</span>' +
+              '</div>' +
+              '<div class="space-y-1">' +
+                '<p class="font-nav text-xs font-semibold uppercase tracking-widest text-stone-500">Course Completion Certificate</p>' +
+                '<h3 class="font-serif text-3xl sm:text-4xl font-bold text-brandSlate pt-1">kushal manjunath Angadi</h3>' +
+              '</div>' +
+              '<div class="w-28 h-1 rounded-full bg-brandGold mx-auto"></div>' +
+              '<div class="space-y-2 max-w-xl mx-auto">' +
+                '<p class="text-sm sm:text-base text-brandSlate/85">has successfully completed <strong>100%</strong> of the self-paced training course</p>' +
+                '<p class="font-serif text-2xl sm:text-3xl font-bold text-brandAquaDark">MATLAB Onramp</p>' +
+                '<p class="font-mono text-xs sm:text-sm text-stone-600">Course length: 3 hours 35 minutes</p>' +
+              '</div>' +
+              '<div class="pt-6 mt-6 border-t border-brandAqua/25 flex flex-col sm:flex-row items-center justify-between gap-6 max-w-2xl mx-auto">' +
+                '<div class="text-center sm:text-left">' +
+                  '<p class="font-script text-3xl text-brandSlate leading-none">' + escapeHtml(cert.signatory) + '</p>' +
+                  '<p class="font-nav text-[10px] font-bold uppercase tracking-widest text-stone-500 mt-1">' + escapeHtml(cert.signatoryTitle) + '</p>' +
+                '</div>' +
+                '<div class="w-12 h-12 rounded-full plum-banner text-brandGold flex items-center justify-center text-xl shadow-md border border-brandGold/50">' +
+                  '<i class="fa-solid fa-award"></i>' +
+                '</div>' +
+                '<div class="text-center sm:text-right">' +
+                  '<p class="font-serif font-bold text-brandSlate text-base">' + escapeHtml(cert.completionDate) + '</p>' +
+                  '<p class="font-nav text-[10px] font-bold uppercase tracking-widest text-stone-500 mt-0.5">Date of Completion</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Course</span><p class="text-sm font-bold text-brandSlate">MATLAB Onramp (100%)</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Recipient</span><p class="text-sm font-bold text-brandAquaDark">' + escapeHtml(cert.recipient) + '</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Length</span><p class="text-sm font-bold text-brandSlate">3 hours 35 minutes</p></div>' +
+            '<div class="p-4 rounded-2xl bg-brandGraySoft border border-brandAqua/40"><span class="font-nav text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-1">Completed On</span><p class="text-sm font-bold text-brandGold">' + escapeHtml(cert.completionDate) + '</p></div>' +
+          '</div>' +
+
+          '<div class="space-y-4 pt-2">' +
+            '<h3 class="font-serif text-lg font-bold text-brandSlate flex items-center gap-2"><i class="fa-solid fa-file-pdf text-brandGold"></i><span>Attached Certificate PDF</span></h3>' +
+            pdfListHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderConclusionPage() {
+      const c = appState.conclusion;
+      return '<div class="page-section space-y-6">' +
+        '<div class="brand-gradient rounded-3xl p-7 sm:p-9 shadow-md border border-brandAqua/60">' +
+          '<span class="font-nav inline-block text-xs font-bold uppercase tracking-widest bg-brandSlate text-brandGold px-3 py-1 rounded-full mb-2 border border-brandGold/40">Page 12 • Final Summary</span>' +
+          '<h1 class="font-script text-5xl sm:text-6xl font-normal text-brandSlate pt-1">' + escapeHtml(c.mainHeader) + '</h1>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl p-6 sm:p-9 space-y-7">' +
+          '<div class="space-y-2.5">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="w-2.5 h-6 rounded-full bg-brandAquaDark"></span>' +
+              '<h2 class="font-serif text-xl font-bold text-brandSlate">' + escapeHtml(c.summaryHeading) + '</h2>' +
+            '</div>' +
+            '<p class="text-brandSlate/85 leading-relaxed text-base">' + escapeHtml(c.summaryText) + '</p>' +
+          '</div>' +
+          '<div class="rounded-2xl plum-banner p-6 sm:p-7 text-white space-y-2 shadow-md border border-brandGold/45">' +
+            '<h3 class="font-serif text-lg font-bold text-brandGold">' + escapeHtml(c.acknowledgmentHeading) + '</h3>' +
+            '<p class="text-sm sm:text-base font-normal leading-relaxed text-white/90">' + escapeHtml(c.acknowledgmentText) + '</p>' +
+            '<div class="font-nav pt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-brandIvory border-t border-white/15">' +
+              '<span>Kushal M Angadi • Roll No. 1958</span>' +
+              '<span>USN: 01FE26BEC145 • Div: S</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function selectMatlabGroupFile(groupIdx, fileName) {
+      appState.matlab.groups[groupIdx].activeFile = fileName;
+      persistState();
+      renderActivePage();
+    }
+
+    function copyMatlabGroupCode(groupIdx, fileIdx, btnEl) {
+      const code = appState.matlab.groups[groupIdx].files[fileIdx].code;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btnEl) {
+          const orig = btnEl.innerHTML;
+          btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-300"></i><span>Copied</span>';
+          setTimeout(function() { btnEl.innerHTML = orig; }, 1600);
+        }
+        showToast('Copied MATLAB code to clipboard');
+      } catch (e) {
+        showToast('Could not copy code');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportPortfolioHTML() {
+      const exportedState = JSON.parse(JSON.stringify(appState));
+      let rawDoc = document.documentElement.outerHTML;
+      // Remove any previously injected export state script so repeated exports stay clean
+      rawDoc = rawDoc.replace(/<script id="exported-portfolio-state">[\s\S]*?<\/script>\s*/gi, '');
+      const openTag = '<' + 'script id="exported-portfolio-state">';
+      const closeTag = '</' + 'script>';
+      // Embed the entire portfolio state (all 12 pages, images, and PDFs) safely in one single HTML file
+      const safeJsonLiteral = JSON.stringify(JSON.stringify(exportedState))
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+      const injectedScript = openTag + "try{localStorage.setItem('" + STORAGE_KEY + "', " + safeJsonLiteral + ");}catch(e){window.__EMBEDDED_PORTFOLIO_STATE=" + JSON.stringify(exportedState).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + ";}" + closeTag;
+      const finalHtml = '<!DOCTYPE html>\n' + rawDoc.replace('</head>', function() { return injectedScript + '\n</head>'; });
+      const blob = new Blob([finalHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Kushal_M_Angadi_Calculus_Portfolio.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded full single-file portfolio HTML!');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mobileDrawer').classList.remove('hidden');
+    });
+
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawer').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      renderNavigation();
+      renderActivePage();
+    });
+  </script>
+</body>
+</html>
